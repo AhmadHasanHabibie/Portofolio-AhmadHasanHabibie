@@ -1,0 +1,2061 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ahmad Hasan Habibie — Portofolio Digital Independen</title>
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="apple-touch-icon" href="favicon.png" />
+    <meta
+      name="description"
+      content="Portofolio digital independen Ahmad Hasan Habibie — calon software engineer yang menjelajahi teknologi, membangun aplikasi nyata, dan mengubah ide menjadi solusi digital yang bermanfaat."
+    />
+    <meta name="theme-color" content="#F4E7CE" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      property="og:title"
+      content="Ahmad Hasan Habibie — Portofolio Digital Independen"
+    />
+    <meta
+      property="og:description"
+      content="Menjelajahi teknologi, membangun aplikasi nyata, dan mengubah ide menjadi solusi digital yang bermanfaat."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="pages/00-beranda/foto.js"></script>
+    <script src="pages/01-tentang/foto.js"></script>
+    <script src="pages/02-prestasi/foto.js"></script>
+    <script src="pages/03-proyek/foto.js"></script>
+    <script src="pages/04-sertifikasi/foto.js"></script>
+    <script src="pages/05-perjalanan/foto.js"></script>
+    <script src="pages/06-kontak/kontak.js"></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#hero">Lewati ke konten utama</a>
+
+    <header class="site-header" id="siteHeader">
+      <nav class="navbar" aria-label="Navigasi utama">
+        <a
+          class="brand"
+          href="#beranda"
+          data-nav-link
+          aria-label="Ahmad Hasan Habibie — kembali ke beranda"
+        >
+          <span class="brand__logo" aria-hidden="true">AH</span>
+          <span class="brand__text">
+            <strong>Ahmad Hasan Habibie</strong>
+            <span>PORTOFOLIO / 2026</span>
+          </span>
+        </a>
+
+        <ul class="nav-links" aria-label="Tautan halaman">
+          <li>
+            <a
+              class="nav-link is-active"
+              href="#beranda"
+              data-nav-link
+              aria-current="page"
+              >Beranda</a
+            >
+          </li>
+          <li><a class="nav-link" href="#tentang" data-nav-link>Tentang</a></li>
+          <li>
+            <a class="nav-link" href="#prestasi" data-nav-link>Prestasi</a>
+          </li>
+          <li><a class="nav-link" href="#proyek" data-nav-link>Proyek</a></li>
+          <li>
+            <a class="nav-link" href="#sertifikasi" data-nav-link
+              >Sertifikasi</a
+            >
+          </li>
+          <li>
+            <a class="nav-link" href="#perjalanan" data-nav-link>Perjalanan</a>
+          </li>
+          <li><a class="nav-link" href="#kontak" data-nav-link>Kontak</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <button
+            class="search-trigger"
+            id="searchTrigger"
+            type="button"
+            aria-label="Buka pencarian cepat"
+            aria-haspopup="dialog"
+            aria-controls="commandPalette"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m20 20-3.5-3.5"></path>
+            </svg>
+            <span class="search-trigger__label">Cari</span>
+            <kbd class="search-trigger__kbd" id="searchShortcut">Ctrl K</kbd>
+          </button>
+
+          <button
+            class="menu-trigger"
+            id="menuTrigger"
+            type="button"
+            aria-label="Buka menu navigasi"
+            aria-controls="mobileDrawer"
+            aria-expanded="false"
+          >
+            <span>Menu</span>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M4 7h16M4 12h16M4 17h16"></path>
+            </svg>
+          </button>
+
+          <a class="nav-cta" href="#kontak" data-nav-link>
+            <span>Mari Bicara</span>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M7 17 17 7M8 7h9v9"></path>
+            </svg>
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="beranda">
+      <div class="stage">
+        <section class="hero container" id="hero" aria-labelledby="heroTitle">
+          <div class="hero__copy">
+            <p class="hero__kicker reveal">
+              <span class="hero__kicker-dot" aria-hidden="true"></span>
+              <span>PORTOFOLIO DIGITAL INDEPENDEN / 2026</span>
+            </p>
+
+            <div class="hero__badges reveal" style="--delay: 0.06s">
+              <span class="badge badge--yellow">HALO, DUNIA!</span>
+              <span class="badge badge--outline">CALON SOFTWARE ENGINEER</span>
+            </div>
+
+            <h1 class="hero__title reveal" id="heroTitle" style="--delay: 0.1s">
+              <span class="hero__title-line">Halo, Saya</span>
+              <span class="hero__title-line hero__title-line--accent"
+                >Ahmad.</span
+              >
+            </h1>
+
+            <p class="hero__subline reveal" style="--delay: 0.16s">
+              <span>Saya membangun solusi.</span>
+            </p>
+
+            <div class="identity reveal" style="--delay: 0.2s">
+              <p class="identity__name">
+                <span class="identity__label">NAMA /</span> Ahmad Hasan Habibie
+              </p>
+              <p class="identity__role">
+                SOFTWARE DEVELOPER / RPL / PEMECAH MASALAH KREATIF
+              </p>
+            </div>
+
+            <p class="hero__lead reveal" style="--delay: 0.25s">
+              Menjelajahi teknologi, membangun aplikasi nyata, dan mengubah ide
+              menjadi solusi digital yang bermanfaat.
+            </p>
+
+            <div class="hero__actions reveal" style="--delay: 0.3s">
+              <a class="btn btn--primary" href="#proyek">
+                <span class="btn__label">Jelajahi Karya Saya</span>
+                <span class="btn__icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    focusable="false"
+                  >
+                    <path d="M7 7l10 10M17 8v9H8"></path>
+                  </svg>
+                </span>
+              </a>
+
+              <a class="btn btn--secondary" href="#tentang">
+                <span class="btn__label">Kenali Saya Lebih Dekat</span>
+                <span class="btn__icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    focusable="false"
+                  >
+                    <path d="M5 12h14M13 6l6 6-6 6"></path>
+                  </svg>
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <div class="hero__visual reveal" style="--delay: 0.18s">
+            <div class="id-scene" id="idScene">
+              <div class="hero__sun" aria-hidden="true"></div>
+
+              <div class="id-stack" id="idCard">
+                <div
+                  class="id-card id-card--back id-card--yellow"
+                  aria-hidden="true"
+                ></div>
+                <div
+                  class="id-card id-card--back id-card--peach"
+                  aria-hidden="true"
+                ></div>
+
+                <article
+                  class="id-card id-card--front"
+                  aria-label="Kartu identitas Ahmad Hasan Habibie"
+                >
+                  <div class="id-card__top">
+                    <span>ID / 001</span>
+                    <span>Indonesia</span>
+                  </div>
+
+                  <span class="id-card__badge">SOFTWARE DEVELOPER</span>
+
+                  <div class="id-card__monogram" aria-hidden="true">AH</div>
+
+                  <div class="id-card__bottom">
+                    <div class="barcode" aria-hidden="true">
+                      <span style="--w: 2"></span><span style="--w: 1"></span
+                      ><span style="--w: 3"></span><span style="--w: 1"></span
+                      ><span style="--w: 2"></span><span style="--w: 4"></span
+                      ><span style="--w: 1"></span><span style="--w: 2"></span
+                      ><span style="--w: 1"></span><span style="--w: 3"></span
+                      ><span style="--w: 2"></span><span style="--w: 1"></span
+                      ><span style="--w: 4"></span><span style="--w: 2"></span
+                      ><span style="--w: 1"></span><span style="--w: 3"></span
+                      ><span style="--w: 1"></span><span style="--w: 2"></span
+                      ><span style="--w: 4"></span><span style="--w: 1"></span
+                      ><span style="--w: 3"></span><span style="--w: 1"></span
+                      ><span style="--w: 2"></span><span style="--w: 2"></span
+                      ><span style="--w: 4"></span><span style="--w: 1"></span
+                      ><span style="--w: 2"></span><span style="--w: 1"></span
+                      ><span style="--w: 3"></span><span style="--w: 2"></span>
+                    </div>
+
+                    <div class="id-card__info">
+                      <span class="id-card__name">Ahmad Hasan Habibie</span>
+                      <span class="id-card__city">Jakarta Barat</span>
+                    </div>
+                  </div>
+                </article>
+              </div>
+
+              <span class="sticker sticker--pill" aria-hidden="true"
+                >KARYA · PERJALANAN</span
+              >
+
+              <span class="sticker sticker--seal" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  focusable="false"
+                >
+                  <path
+                    d="M12 2.5c.7 5.5 3.8 8.6 9.5 9.5-5.7.9-8.8 4-9.5 9.5-.7-5.5-3.8-8.6-9.5-9.5 5.7-.9 8.8-4 9.5-9.5Z"
+                  ></path>
+                </svg>
+                <span>IDE → NYATA</span>
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <div class="info-strip container reveal" style="--delay: 0.34s">
+          <p class="info-strip__item info-strip__location">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                d="M12 21s7-5.3 7-11a7 7 0 1 0-14 0c0 5.7 7 11 7 11Z"
+              ></path>
+              <circle cx="12" cy="10" r="2.5"></circle>
+            </svg>
+            <span>JAKARTA BARAT, INDONESIA</span>
+          </p>
+
+          <p class="info-strip__item info-strip__scroll">
+            <span>GULIR UNTUK MENJELAJAH</span>
+            <span class="scroll-capsule" aria-hidden="true"><span></span></span>
+          </p>
+
+          <p class="info-strip__item info-strip__meta">
+            PORTOFOLIO / 2026 · DIBANGUN DENGAN NIAT
+          </p>
+        </div>
+
+        <div
+          class="marquee"
+          role="region"
+          aria-label="Kreativitas, teknologi, eksperimen, rasa ingin tahu, backend, Android, robotika"
+        >
+          <div class="marquee__track" aria-hidden="true">
+            <div class="marquee__group">
+              <span class="marquee__item">KREATIVITAS</span>
+              <span class="marquee__star">✳&#xFE0E;</span>
+              <span class="marquee__item marquee__item--outline"
+                >TEKNOLOGI</span
+              >
+              <span class="marquee__star">✳&#xFE0E;</span>
+              <span class="marquee__item">EKSPERIMEN</span>
+              <span class="marquee__star">✳&#xFE0E;</span>
+              <span class="marquee__item marquee__item--outline"
+                >RASA INGIN TAHU</span
+              >
+              <span class="marquee__star">✳&#xFE0E;</span>
+              <span class="marquee__item">BACKEND</span>
+              <span class="marquee__star">✳&#xFE0E;</span>
+              <span class="marquee__item marquee__item--outline">ANDROID</span>
+              <span class="marquee__star">✳&#xFE0E;</span>
+              <span class="marquee__item">ROBOTIKA</span>
+              <span class="marquee__star">✳&#xFE0E;</span>
+            </div>
+
+            <div class="marquee__group">
+              <span class="marquee__item">KREATIVITAS</span>
+              <span class="marquee__star">✳&#xFE0E;</span>
+              <span class="marquee__item marquee__item--outline"
+                >TEKNOLOGI</span
+              >
+              <span class="marquee__star">✳&#xFE0E;</span>
+              <span class="marquee__item">EKSPERIMEN</span>
+              <span class="marquee__star">✳&#xFE0E;</span>
+              <span class="marquee__item marquee__item--outline"
+                >RASA INGIN TAHU</span
+              >
+              <span class="marquee__star">✳&#xFE0E;</span>
+              <span class="marquee__item">BACKEND</span>
+              <span class="marquee__star">✳&#xFE0E;</span>
+              <span class="marquee__item marquee__item--outline">ANDROID</span>
+              <span class="marquee__star">✳&#xFE0E;</span>
+              <span class="marquee__item">ROBOTIKA</span>
+              <span class="marquee__star">✳&#xFE0E;</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="about" id="tentang" aria-labelledby="aboutTitle">
+        <div class="about__inner container">
+          <header class="about__header">
+            <div class="about__heading">
+              <p class="section-kicker reveal-up">
+                <span class="section-kicker__badge">01</span>
+                <span>Tentang / Profil Singkat</span>
+                <span class="section-kicker__rule" aria-hidden="true"></span>
+              </p>
+
+              <h2
+                class="about__title reveal-up"
+                id="aboutTitle"
+                style="--delay: 0.06s"
+              >
+                <span class="about__title-line">Sosok di balik</span>
+                <span class="text-outline">layar.</span>
+              </h2>
+            </div>
+
+            <p class="about__aside reveal-up" style="--delay: 0.12s">
+              <span>Catatan singkat</span>
+              Saya percaya kode yang baik bukan sekadar berjalan, tetapi
+              <strong>mempermudah hidup seseorang.</strong>
+            </p>
+          </header>
+
+          <div class="about__grid">
+            <div class="about__left">
+              <div
+                class="about-photo reveal-up"
+                id="aboutPhoto"
+                style="--delay: 0.1s"
+              >
+                <div class="photo-stack">
+                  <span
+                    class="photo-layer photo-layer--yellow"
+                    aria-hidden="true"
+                  ></span>
+                  <span
+                    class="photo-layer photo-layer--peach"
+                    aria-hidden="true"
+                  ></span>
+
+                  <div class="photo-frame">
+                    <div class="photo-frame__placeholder" aria-hidden="true">
+                      <span class="ph-shape ph-shape--sun"></span>
+                      <span class="ph-shape ph-shape--arch"></span>
+                      <span class="ph-mark ph-mark--one">+</span>
+                      <span class="ph-mark ph-mark--two">+</span>
+                      <span class="ph-mark ph-mark--three">+</span>
+                      <span class="ph-caption">Potret / 01</span>
+                      <span class="ph-caption ph-caption--right"
+                        >Jakarta, ID</span
+                      >
+                      <span class="ph-monogram">AH</span>
+                    </div>
+
+                    <!-- Slot foto asli: hapus komentar di bawah, lalu tambahkan class "has-photo" pada elemen .photo-frame.
+                  <img class="photo-frame__img" src="assets/foto-ahmad.jpg" alt="Potret Ahmad Hasan Habibie">
+                  --></div>
+
+                  <span class="photo-tape" aria-hidden="true"></span>
+                </div>
+
+                <span class="about__sticker" aria-hidden="true"
+                  >RPL <span>→</span> PERANGKAT LUNAK</span
+                >
+              </div>
+
+              <aside
+                class="about-facts reveal-up"
+                aria-label="Fakta singkat"
+                style="--delay: 0.16s"
+              >
+                <p class="about-facts__status">
+                  <span class="about-facts__dot" aria-hidden="true"></span>
+                  <span>Tersedia untuk kolaborasi &amp; belajar</span>
+                </p>
+
+                <dl class="about-facts__list">
+                  <div class="about-facts__item">
+                    <dt>Mulai belajar</dt>
+                    <dd>2022</dd>
+                  </div>
+                  <div class="about-facts__item">
+                    <dt>Jumlah Prestasi lomba</dt>
+                    <dd>4</dd>
+                  </div>
+                  <div class="about-facts__item">
+                    <dt>Jurusan</dt>
+                    <dd>RPL</dd>
+                  </div>
+                </dl>
+
+                <p class="about-facts__note">
+                  <span aria-hidden="true">⚡</span>
+                  Kode pertama ditulis memakai aplikasi Acode, tanpa laptop.
+                </p>
+              </aside>
+            </div>
+
+            <div class="about__content">
+              <div class="about__lead reveal-up" style="--delay: 0.14s">
+                <p>
+                  Saya <strong>Ahmad Hasan Habibie</strong>, calon
+                  <mark class="hl">software engineer</mark> yang menikmati
+                  proses mengubah rasa ingin tahu menjadi karya nyata.
+                </p>
+              </div>
+
+              <div class="about__story reveal-up" style="--delay: 0.18s">
+                <p>
+                  Perjalanan saya dimulai pada <strong>2022</strong>, ketika
+                  baris kode pertama saya tulis lewat aplikasi Acode di ponsel.
+                  Tanpa laptop dan tanpa kelas khusus—hanya rasa penasaran yang
+                  membuat saya terus mencoba.
+                </p>
+                <p>
+                  Sejak itu, saya mendalami Rekayasa Perangkat Lunak di
+                  <strong>SMKN 17 Jakarta</strong>, terbiasa memecah masalah
+                  menjadi langkah kecil, dan senang melihat ide berubah menjadi
+                  aplikasi yang benar-benar bisa dipakai.
+                </p>
+                <p>
+                  Keberhasilan dalam sebuah lomba yang pernah saya raih sebagai
+                  pijakan—bukan garis akhir. Bagi saya, belajar terbaik terjadi
+                  saat sebuah ide dipaksa keluar dari kepala dan menjadi sesuatu
+                  yang nyata.
+                </p>
+              </div>
+
+              <blockquote class="about-quote reveal-up" style="--delay: 0.22s">
+                <span class="about-quote__badge" aria-hidden="true"
+                  >✳&#xFE0E;</span
+                >
+                <p>
+                  “Saya tidak hanya ingin menulis kode yang berjalan. Saya ingin
+                  membangun sesuatu yang <em>benar-benar berguna</em>.”
+                </p>
+                <cite>— Ahmad Hasan Habibie</cite>
+              </blockquote>
+
+              <div class="about__focus reveal-up" style="--delay: 0.26s">
+                <p class="about__mini-title">
+                  <span>Fokus &amp; Minat</span>
+                  <span aria-hidden="true">01 — 06</span>
+                </p>
+
+                <ul class="about-skills" role="list">
+                  <li class="about-skill about-skill--paper">
+                    <span class="about-skill__icon" aria-hidden="true">
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        focusable="false"
+                      >
+                        <path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"></path>
+                      </svg>
+                    </span>
+                    <span class="about-skill__copy">
+                      <strong>Web Development</strong>
+                      <span>HTML · CSS · JavaScript</span>
+                    </span>
+                  </li>
+
+                  <li class="about-skill about-skill--peach">
+                    <span class="about-skill__icon" aria-hidden="true">
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        focusable="false"
+                      >
+                        <rect x="3" y="4" width="18" height="6" rx="2"></rect>
+                        <rect x="3" y="14" width="18" height="6" rx="2"></rect>
+                        <path d="M7 7h.01M7 17h.01M12 7h5M12 17h5"></path>
+                      </svg>
+                    </span>
+                    <span class="about-skill__copy">
+                      <strong>Backend</strong>
+                      <span>Logika, API &amp; basis data</span>
+                    </span>
+                  </li>
+
+                  <li class="about-skill about-skill--blue">
+                    <span class="about-skill__icon" aria-hidden="true">
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        focusable="false"
+                      >
+                        <rect
+                          x="6"
+                          y="2.5"
+                          width="12"
+                          height="19"
+                          rx="3"
+                        ></rect>
+                        <path d="M10 5.5h4M11 18.5h2"></path>
+                      </svg>
+                    </span>
+                    <span class="about-skill__copy">
+                      <strong>Android</strong>
+                      <span>Aplikasi mobile &amp; UI</span>
+                    </span>
+                  </li>
+
+                  <li class="about-skill about-skill--paper">
+                    <span class="about-skill__icon" aria-hidden="true">
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        focusable="false"
+                      >
+                        <rect x="5" y="7" width="14" height="12" rx="2"></rect>
+                        <path
+                          d="M12 3v4M9 3h6M9 12h.01M15 12h.01M9 16h6M2 11v4M22 11v4"
+                        ></path>
+                      </svg>
+                    </span>
+                    <span class="about-skill__copy">
+                      <strong>Robotika</strong>
+                      <span>Sensor &amp; mikrokontroler</span>
+                    </span>
+                  </li>
+
+                  <li class="about-skill about-skill--yellow">
+                    <span class="about-skill__icon" aria-hidden="true">
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        focusable="false"
+                      >
+                        <path
+                          d="M9 18h6M10 22h4M8.5 14.5a7 7 0 1 1 7 0c-.7.6-1 1.5-1 2.5h-5c0-1-.3-1.9-1-2.5Z"
+                        ></path>
+                      </svg>
+                    </span>
+                    <span class="about-skill__copy">
+                      <strong>Problem Solving</strong>
+                      <span>Memecah masalah jadi langkah</span>
+                    </span>
+                  </li>
+
+                  <li class="about-skill about-skill--paper">
+                    <span class="about-skill__icon" aria-hidden="true">
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        focusable="false"
+                      >
+                        <path
+                          d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13Z"
+                        ></path>
+                        <path
+                          d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5M9 8h6"
+                        ></path>
+                      </svg>
+                    </span>
+                    <span class="about-skill__copy">
+                      <strong>Terus Belajar</strong>
+                      <span>Eksperimen lewat proyek nyata</span>
+                    </span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="about__details reveal-up" style="--delay: 0.3s">
+                <p class="about__mini-title">
+                  <span>Sekilas Data</span>
+                  <span aria-hidden="true">Profil / 2026</span>
+                </p>
+
+                <dl class="about-details">
+                  <div class="about-details__item">
+                    <dt>Nama lengkap</dt>
+                    <dd>Ahmad Hasan Habibie</dd>
+                  </div>
+                  <div class="about-details__item">
+                    <dt>Lokasi</dt>
+                    <dd>Jakarta Barat, Indonesia</dd>
+                  </div>
+                  <div class="about-details__item">
+                    <dt>Pendidikan</dt>
+                    <dd>SMKN 17 Jakarta — RPL</dd>
+                  </div>
+                  <div class="about-details__item">
+                    <dt>Minat</dt>
+                    <dd>Backend, Android, Robotika</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+          </div>
+
+          <footer class="about__footer">
+            <p class="about__footer-label">01 / Tentang — Selesai</p>
+            <a class="about__next" href="#prestasi">
+              <span>Berikutnya: 02 / Prestasi</span>
+              <span class="about__next-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  focusable="false"
+                >
+                  <path d="M12 5v14M6 13l6 6 6-6"></path>
+                </svg>
+              </span>
+            </a>
+          </footer>
+        </div>
+      </section>
+
+      <section class="prestasi" id="prestasi" aria-labelledby="prestasiTitle">
+        <div class="prestasi__inner">
+          <header class="prestasi__header">
+            <div class="prestasi__heading">
+              <p class="prestasi__kicker">
+                <span class="prestasi__kicker-dot" aria-hidden="true"></span>
+                <span>02 / PRESTASI</span>
+              </p>
+
+              <h2 class="prestasi__title" id="prestasiTitle">
+                <span>Momen bangga.</span>
+                <br />
+                <span class="prestasi__outline">Kerja keras nyata.</span>
+              </h2>
+            </div>
+
+            <div class="prestasi__intro">
+              <p>
+                Kompetisi, penghargaan kategori, dan capaian yang ditampilkan
+                jujur sesuai label aslinya.
+              </p>
+
+              <dl class="prestasi__stats" aria-label="Ringkasan prestasi">
+                <div class="prestasi-stat">
+                  <dt>Entri</dt>
+                  <dd data-stat="entries">04</dd>
+                </div>
+                <div class="prestasi-stat">
+                  <dt>Ajang</dt>
+                  <dd data-stat="events">04</dd>
+                </div>
+                <div class="prestasi-stat">
+                  <dt>Luring</dt>
+                  <dd data-stat="offline">02</dd>
+                </div>
+              </dl>
+            </div>
+          </header>
+
+          <div class="prestasi__toolbar">
+            <div
+              class="prestasi__filters"
+              role="group"
+              aria-label="Filter prestasi"
+            >
+              <button
+                class="prestasi-filter is-active"
+                type="button"
+                data-prestasi-filter="all"
+                aria-pressed="true"
+              >
+                <span>Semua</span>
+                <span class="prestasi-filter__count" data-filter-count="all"
+                  >(4)</span
+                >
+              </button>
+              <button
+                class="prestasi-filter"
+                type="button"
+                data-prestasi-filter="offline"
+                aria-pressed="false"
+              >
+                <span>Luring / Offline</span>
+                <span class="prestasi-filter__count" data-filter-count="offline"
+                  >(2)</span
+                >
+              </button>
+              <button
+                class="prestasi-filter"
+                type="button"
+                data-prestasi-filter="nasional"
+                aria-pressed="false"
+              >
+                <span>Nasional</span>
+                <span
+                  class="prestasi-filter__count"
+                  data-filter-count="nasional"
+                  >(3)</span
+                >
+              </button>
+              <button
+                class="prestasi-filter"
+                type="button"
+                data-prestasi-filter="online"
+                aria-pressed="false"
+              >
+                <span>Daring / Online</span>
+                <span class="prestasi-filter__count" data-filter-count="online"
+                  >(2)</span
+                >
+              </button>
+            </div>
+
+            <p class="prestasi__hint">
+              KLIK SERTIFIKAT UNTUK ZOOM · ← → PINDAH ENTRI
+            </p>
+          </div>
+
+          <div class="prestasi__showcase" id="prestasiShowcase"></div>
+
+          <div class="prestasi__gallery">
+            <div class="prestasi__gallery-head">
+              <p class="prestasi__gallery-label">
+                PRATINJAU SEMUA SERTIFIKAT <span>(4)</span>
+              </p>
+              <p class="prestasi__gallery-tip">
+                Klik kartu untuk mengganti sorotan
+              </p>
+            </div>
+            <div
+              class="prestasi__gallery-track"
+              id="prestasiGallery"
+              aria-label="Galeri sertifikat prestasi"
+            ></div>
+          </div>
+
+          <p class="sr-only" id="prestasiStatus" aria-live="polite"></p>
+
+          <footer class="prestasi__footer">
+            <p class="prestasi__footer-label">02 / PRESTASI — SELESAI</p>
+            <a class="prestasi__next" href="#proyek">
+              <span>Berikutnya: 03 / Proyek</span>
+              <span class="prestasi__next-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  focusable="false"
+                >
+                  <path d="M12 5v14M6 13l6 6 6-6"></path>
+                </svg>
+              </span>
+            </a>
+          </footer>
+        </div>
+      </section>
+
+      <section class="proyek" id="proyek" aria-labelledby="proyekTitle">
+        <div class="proyek__inner">
+          <header class="proyek__header">
+            <div class="proyek__heading">
+              <p class="section-kicker reveal-up">
+                <span class="section-kicker__badge">03</span>
+                <span>Proyek Pilihan</span>
+                <span class="section-kicker__rule" aria-hidden="true"></span>
+              </p>
+
+              <h2
+                class="proyek__title reveal-up"
+                id="proyekTitle"
+                style="--delay: 0.06s"
+              >
+                <span class="proyek__title-line">Karya yang</span>
+                <br />
+                <span class="text-outline">saya bangun.</span>
+              </h2>
+            </div>
+
+            <p class="proyek__desc reveal-up" style="--delay: 0.12s">
+              Empat proyek pilihan dari empat tantangan berbeda — aplikasi
+              edukasi Android, perangkat IoT kompetisi, toko daring usaha
+              keluarga, dan pengembangan backend saat PKL.
+            </p>
+          </header>
+
+          <div class="proyek__filter-bar reveal-up" style="--delay: 0.16s">
+            <div
+              class="proyek__filter-pills"
+              role="group"
+              aria-label="Filter proyek"
+            >
+              <button
+                class="proyek-filter is-active"
+                type="button"
+                data-proyek-filter="all"
+                aria-pressed="true"
+              >
+                <span>Semua (4)</span>
+              </button>
+              <button
+                class="proyek-filter"
+                type="button"
+                data-proyek-filter="android"
+              >
+                Android
+              </button>
+              <button
+                class="proyek-filter"
+                type="button"
+                data-proyek-filter="iot"
+              >
+                IoT & Robotika
+              </button>
+              <button
+                class="proyek-filter"
+                type="button"
+                data-proyek-filter="ecommerce"
+              >
+                E-Commerce
+              </button>
+              <button
+                class="proyek-filter"
+                type="button"
+                data-proyek-filter="backend"
+              >
+                Backend
+              </button>
+            </div>
+            <p class="proyek__filter-hint">KLIK KARTU UNTUK DETAIL LENGKAP</p>
+          </div>
+
+          <div class="proyek__grid" id="proyekGrid">
+            <!-- Proyek akan ditampilkan oleh script.js -->
+          </div>
+
+          <p class="proyek__note">
+            <span class="proyek__note-dot" aria-hidden="true"></span>
+            Visual pratinjau masih berupa ilustrasi placeholder sampai
+            foto/tangkapan layar asli ditambahkan di script.js. Repositori
+            publik dapat dilihat di
+            <a
+              href="https://github.com/AhmadHasanHabibie"
+              target="_blank"
+              rel="noopener noreferrer"
+              >GitHub (@AhmadHasanHabibie)</a
+            >.
+          </p>
+
+          <footer class="proyek__footer">
+            <p class="proyek__footer-label">03 / PROYEK — SELESAI</p>
+            <a class="proyek__next" href="#sertifikasi">
+              <span>Berikutnya: 04 / Sertifikasi ↓</span>
+              <span class="proyek__next-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  focusable="false"
+                >
+                  <path d="M12 5v14M6 13l6 6 6-6"></path>
+                </svg>
+              </span>
+            </a>
+          </footer>
+        </div>
+      </section>
+
+      <section
+        class="sertifikasi"
+        id="sertifikasi"
+        aria-labelledby="sertifikasiTitle"
+      >
+        <div class="sertifikasi__inner">
+          <div class="sertifikasi__top">
+            <div class="sertifikasi__intro">
+              <p class="sertifikasi__kicker">
+                <span class="sertifikasi__kicker-dot" aria-hidden="true"></span>
+                <span>04 / KEAHLIAN &amp; SERTIFIKASI</span>
+              </p>
+
+              <h2 class="sertifikasi__title" id="sertifikasiTitle">
+                <span>Kotak perkakas</span>
+                <br />
+                <span class="text-outline-light">digital saya.</span>
+              </h2>
+
+              <p class="sertifikasi__desc">
+                Bahasa, kerangka kerja, dan alat yang muncul dalam studi, proyek
+                pribadi, serta pekerjaan PKL — disertai kredensial belajar yang
+                terverifikasi.
+              </p>
+
+              <div class="sertifikasi__callout">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M12 10.5v6M12 7.5h.01"></path>
+                </svg>
+                <p>
+                  Kategori, bukan persentase. Kemampuan lebih tepat dibuktikan
+                  lewat karya dan sertifikasi nyata daripada bilah progres
+                  palsu.
+                </p>
+              </div>
+
+              <div class="sertifikasi__interests">
+                <p class="sertifikasi__interests-label">
+                  Sedang penasaran dengan
+                </p>
+                <ul class="sertifikasi__interest-list">
+                  <li>Robotika</li>
+                  <li>Otomasi</li>
+                  <li>Keamanan Siber</li>
+                  <li>Pembelajaran Berbantuan AI</li>
+                  <li>Forensik Digital</li>
+                  <li>IoT</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="skill-grid">
+              <article class="skill-card">
+                <header class="skill-card__head">
+                  <span
+                    class="skill-card__num"
+                    style="--badge-bg: #f2542d; --badge-ink: #fffbf2"
+                    >01</span
+                  >
+                  <h3 class="skill-card__title">Frontend</h3>
+                </header>
+                <p class="skill-card__desc">
+                  Membangun antarmuka web yang rapi dan responsif di peramban.
+                </p>
+                <ul class="skill-card__tags">
+                  <li>HTML</li>
+                  <li>CSS</li>
+                  <li>JavaScript</li>
+                  <li>Angular</li>
+                </ul>
+              </article>
+
+              <article class="skill-card">
+                <header class="skill-card__head">
+                  <span class="skill-card__num" style="--badge-bg: #ffd447"
+                    >02</span
+                  >
+                  <h3 class="skill-card__title">Backend</h3>
+                </header>
+                <p class="skill-card__desc">
+                  Bahasa dan kerangka kerja untuk pengembangan layanan sisi
+                  server.
+                </p>
+                <ul class="skill-card__tags">
+                  <li>Golang</li>
+                  <li>Laravel</li>
+                </ul>
+              </article>
+
+              <article class="skill-card">
+                <header class="skill-card__head">
+                  <span
+                    class="skill-card__num"
+                    style="--badge-bg: #3a9d78; --badge-ink: #fffbf2"
+                    >03</span
+                  >
+                  <h3 class="skill-card__title">Mobile</h3>
+                </header>
+                <p class="skill-card__desc">
+                  Pengembangan aplikasi Android native dengan toolkit deklaratif
+                  modern.
+                </p>
+                <ul class="skill-card__tags">
+                  <li>Kotlin</li>
+                  <li>Jetpack Compose</li>
+                </ul>
+              </article>
+
+              <article class="skill-card">
+                <header class="skill-card__head">
+                  <span class="skill-card__num" style="--badge-bg: #ffb89e"
+                    >04</span
+                  >
+                  <h3 class="skill-card__title">Basis Data &amp; Data</h3>
+                </header>
+                <p class="skill-card__desc">
+                  Penyimpanan lokal terstruktur, query SQL, dan pengolahan data.
+                </p>
+                <ul class="skill-card__tags">
+                  <li>Room Database</li>
+                  <li>SQL</li>
+                  <li>Data Science (Microsoft Fabric)</li>
+                </ul>
+              </article>
+
+              <article class="skill-card">
+                <header class="skill-card__head">
+                  <span
+                    class="skill-card__num"
+                    style="--badge-bg: #2b59ff; --badge-ink: #fffbf2"
+                    >05</span
+                  >
+                  <h3 class="skill-card__title">Bahasa &amp; Keamanan</h3>
+                </header>
+                <p class="skill-card__desc">
+                  Bahasa serbaguna untuk eksperimen serta fondasi keamanan
+                  siber.
+                </p>
+                <ul class="skill-card__tags">
+                  <li>Python</li>
+                  <li>Dasar Cyber Security</li>
+                </ul>
+              </article>
+
+              <article class="skill-card">
+                <header class="skill-card__head">
+                  <span
+                    class="skill-card__num"
+                    style="--badge-bg: #3a9d78; --badge-ink: #fffbf2"
+                    >06</span
+                  >
+                  <h3 class="skill-card__title">IOT &amp; Perangkat Keras</h3>
+                </header>
+                <p class="skill-card__desc">
+                  Menghubungkan perangkat fisik dan sensor dengan logika
+                  perangkat lunak.
+                </p>
+                <ul class="skill-card__tags">
+                  <li>ESP32</li>
+                  <li>Integrasi Sensor</li>
+                  <li>Otomasi Sistem</li>
+                </ul>
+              </article>
+
+              <article class="skill-card skill-card--wide">
+                <header class="skill-card__head">
+                  <span class="skill-card__num" style="--badge-bg: #ffd447"
+                    >07</span
+                  >
+                  <h3 class="skill-card__title">Alat Kerja</h3>
+                </header>
+                <p class="skill-card__desc">
+                  Perangkat sehari-hari untuk menulis kode, mengelola versi, dan
+                  membangun aplikasi.
+                </p>
+                <ul class="skill-card__tags">
+                  <li>Git</li>
+                  <li>GitHub</li>
+                  <li>Android Studio</li>
+                  <li>VS Code</li>
+                  <li>Acode (awal belajar)</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+
+          <div class="sertifikasi__divider" aria-hidden="true"></div>
+
+          <div class="sertifikasi__certs" id="daftar-sertifikasi">
+            <div class="sertifikasi__certs-head">
+              <div class="sertifikasi__certs-heading">
+                <p class="sertifikasi__certs-kicker">
+                  Bukti belajar &amp; kredensial
+                </p>
+                <h3 class="sertifikasi__certs-title">
+                  Sertifikasi &amp; Pelatihan.
+                </h3>
+              </div>
+
+              <div
+                class="sertifikasi__certs-filters"
+                role="group"
+                aria-label="Filter sertifikasi"
+              >
+                <button
+                  class="cert-filter is-active"
+                  type="button"
+                  data-cert-filter="all"
+                  aria-pressed="true"
+                >
+                  Semua (6)
+                </button>
+                <button
+                  class="cert-filter"
+                  type="button"
+                  data-cert-filter="sertifikasi"
+                  aria-pressed="false"
+                >
+                  Sertifikasi (4)
+                </button>
+                <button
+                  class="cert-filter"
+                  type="button"
+                  data-cert-filter="program"
+                  aria-pressed="false"
+                >
+                  Program / Beasiswa (2)
+                </button>
+              </div>
+            </div>
+
+            <div class="cert-grid" id="certGrid"></div>
+
+            <p class="sertifikasi__footnote">
+              Pembelajaran mandiri lain: SoloLearn (SQL, Web Development,
+              Angular — Des 2023 · ID CC-ESVDZGRW).
+            </p>
+          </div>
+
+          <footer class="sertifikasi__footer">
+            <p class="sertifikasi__footer-label">
+              04 / KEAHLIAN &amp; SERTIFIKASI — SELESAI
+            </p>
+            <a class="sertifikasi__next" href="#perjalanan">
+              <span>Berikutnya: 05 / Perjalanan</span>
+              <span class="sertifikasi__next-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  focusable="false"
+                >
+                  <path d="M12 5v14M6 13l6 6 6-6"></path>
+                </svg>
+              </span>
+            </a>
+          </footer>
+        </div>
+      </section>
+
+      <section class="journey" id="perjalanan" aria-labelledby="journeyTitle">
+        <div class="journey__inner">
+          <div class="journey__top">
+            <div class="journey__intro">
+              <div class="journey__kicker-row">
+                <p class="journey__kicker">
+                  <span class="journey__kicker-dot" aria-hidden="true"></span>
+                  <span>05 / PERJALANAN</span>
+                </p>
+                <span class="journey__kicker-note"
+                  >Progres, bukan gaya-gayaan.</span
+                >
+              </div>
+
+              <h2 class="journey__title" id="journeyTitle">
+                <span>Semua bermula dari</span>
+                <br />
+                <span class="text-outline-accent">suatu tempat.</span>
+              </h2>
+
+              <p class="journey__desc">
+                Dari belajar ngoding lewat ponsel hingga kompetisi nasional,
+                karya nyata, dan PKL backend — seluruh tanggal hanya ditampilkan
+                sesuai fakta yang terkonfirmasi.
+              </p>
+
+              <div
+                class="journey__filters"
+                role="group"
+                aria-label="Filter perjalanan"
+              >
+                <button
+                  class="journey-filter is-active"
+                  type="button"
+                  data-journey-filter="all"
+                  aria-pressed="true"
+                >
+                  Semua (13)
+                </button>
+                <button
+                  class="journey-filter"
+                  type="button"
+                  data-journey-filter="kompetisi"
+                  aria-pressed="false"
+                >
+                  Kompetisi
+                </button>
+                <button
+                  class="journey-filter"
+                  type="button"
+                  data-journey-filter="belajar"
+                  aria-pressed="false"
+                >
+                  Belajar &amp; Sertifikasi
+                </button>
+                <button
+                  class="journey-filter"
+                  type="button"
+                  data-journey-filter="karya"
+                  aria-pressed="false"
+                >
+                  Karya &amp; PKL
+                </button>
+              </div>
+
+              <div class="journey-counter" id="journeyCounter">
+                <div class="journey-counter__top">
+                  <p class="journey-counter__number">
+                    <span id="journeyCounterCurrent">01</span>
+                    <span class="journey-counter__total"
+                      >/ <span id="journeyCounterTotal">13</span></span
+                    >
+                  </p>
+                  <p class="journey-counter__pill">
+                    <span id="journeyCounterPhase">AWAL MULA</span> ·
+                    <span id="journeyCounterDate">2022</span>
+                  </p>
+                </div>
+
+                <p class="journey-counter__title" id="journeyCounterTitle">
+                  Awal ngoding via Acode
+                </p>
+
+                <div
+                  class="journey-counter__progress"
+                  role="progressbar"
+                  aria-label="Posisi langkah aktif"
+                  aria-valuemin="1"
+                  aria-valuemax="13"
+                  aria-valuenow="1"
+                >
+                  <span
+                    class="journey-counter__progress-fill"
+                    id="journeyCounterFill"
+                  ></span>
+                </div>
+
+                <div class="journey-counter__nav">
+                  <button
+                    class="journey-counter__btn"
+                    type="button"
+                    data-journey-prev
+                  >
+                    ← Sebelumnya
+                  </button>
+                  <button
+                    class="journey-counter__btn"
+                    type="button"
+                    data-journey-next
+                  >
+                    Berikutnya →
+                  </button>
+                </div>
+              </div>
+
+              <div class="journey__mini">
+                <div class="journey-mini">
+                  <strong>2022</strong>
+                  <span>Mulai</span>
+                </div>
+                <div class="journey-mini">
+                  <strong>13</strong>
+                  <span>Langkah</span>
+                </div>
+                <div class="journey-mini">
+                  <strong class="journey-mini__live"
+                    ><i aria-hidden="true"></i>Aktif</strong
+                  >
+                  <span>PKL 2026–27</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="journey__timeline" id="journeyTimeline">
+              <div class="journey__steps">
+                <span class="journey__rail" aria-hidden="true"
+                  ><span class="journey__rail-fill" id="journeyRailFill"></span
+                ></span>
+                <div class="journey__list" id="journeyList"></div>
+              </div>
+
+              <div class="journey__next-card">
+                <p class="journey__next-label">BAB BERIKUTNYA · RENCANA</p>
+                <h3 class="journey__next-title">
+                  Melanjutkan Studi &amp; Terus Membangun Solusi
+                </h3>
+                <p class="journey__next-desc">
+                  Menyiapkan diri melanjutkan pendidikan tinggi di bidang
+                  Rekayasa Perangkat Lunak (RPL / TRPL) sambil terus memperdalam
+                  pengembangan perangkat lunak, IoT, dan otomasi.
+                </p>
+              </div>
+
+              <p class="journey__footnote">
+                Tanggal hanya dicantumkan pada tonggak yang sudah terkonfirmasi.
+                Beberapa label fase seperti Awal SMK dan Kelas XI mengikuti
+                urutan cerita perjalanan.
+              </p>
+            </div>
+          </div>
+
+          <footer class="journey__footer">
+            <p class="journey__footer-label">05 / PERJALANAN — SELESAI</p>
+            <a class="journey__next" href="#kontak">
+              <span>Berikutnya: 06 / Kontak</span>
+              <span class="journey__next-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  focusable="false"
+                >
+                  <path d="M12 5v14M6 13l6 6 6-6"></path>
+                </svg>
+              </span>
+            </a>
+          </footer>
+        </div>
+      </section>
+
+      <section class="kontak" id="kontak" aria-labelledby="contactTitle">
+        <div class="kontak__inner">
+          <div class="kontak__meta">
+            <p class="kontak__meta-left">
+              <span class="kontak__meta-dot" aria-hidden="true"></span>
+              <span>06 / KONTAK</span>
+            </p>
+            <p class="kontak__meta-right">
+              Halaman terakhir — dan awal kolaborasi berikutnya.
+            </p>
+          </div>
+
+          <div class="kontak__header">
+            <h2 class="kontak__title" id="contactTitle">
+              <span>Mari wujudkan</span>
+              <br />
+              <span class="kontak__title-accent">sesuatu yang nyata.</span>
+            </h2>
+
+            <div class="kontak__aside">
+              <p class="kontak__intro">
+                Punya ide menarik, proyek, atau peluang kolaborasi? Mari
+                terhubung.
+              </p>
+              <p class="kontak__subinfo">
+                Tautan GitHub, LinkedIn, dan Instagram sudah aktif. Ganti alamat
+                email placeholder di script.js sebelum dipublikasikan.
+              </p>
+            </div>
+          </div>
+
+          <div class="kontak__grid">
+            <article class="kontak-card kontak-card--email">
+              <div class="kontak-card__top">
+                <p class="kontak-card__label">Email</p>
+                <span class="kontak-card__badge" id="contactEmailBadge"
+                  >PLACEHOLDER</span
+                >
+              </div>
+
+              <div class="kontak-card__email-row">
+                <p class="kontak-card__email" id="contactEmailText">
+                  habibieosis7@gmail.com
+                </p>
+                <button
+                  class="kontak-card__copy-icon"
+                  type="button"
+                  data-copy-email
+                  aria-label="Salin alamat email"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <rect x="9" y="9" width="12" height="12" rx="2"></rect>
+                    <path
+                      d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+                    ></path>
+                  </svg>
+                </button>
+              </div>
+
+              <p class="kontak-card__explain">
+                Salin alamat di atas untuk menghubungi secara langsung, atau
+                klik tombol kirim email untuk membuka aplikasi surat elektronik
+                Anda.
+              </p>
+              <p class="kontak-card__note" id="contactEmailNote">
+                Catatan: masih placeholder — ubah di CONTACT_CONFIG.email pada
+                script.js.
+              </p>
+
+              <div class="kontak-card__actions">
+                <button
+                  class="kontak-btn kontak-btn--primary"
+                  type="button"
+                  data-copy-email
+                >
+                  <span class="kontak-btn__icon" aria-hidden="true">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      focusable="false"
+                    >
+                      <rect x="9" y="9" width="12" height="12" rx="2"></rect>
+                      <path
+                        d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+                      ></path>
+                    </svg>
+                  </span>
+                  <span>Salin Email</span>
+                </button>
+
+                <a
+                  class="kontak-btn kontak-btn--secondary"
+                  id="email-mailto"
+                  href="mailto:habibieosis7@gmail.com"
+                >
+                  <span>Kirim Email ↗</span>
+                </a>
+              </div>
+
+              <div class="kontak-card__foot">
+                <p class="kontak-card__status">
+                  <span
+                    class="kontak-card__status-dot"
+                    aria-hidden="true"
+                  ></span>
+                  <span>TERBUKA UNTUK DISKUSI &amp; KOLABORASI</span>
+                </p>
+                <p class="kontak-card__tz">WIB (UTC+7)</p>
+              </div>
+            </article>
+
+            <article class="kontak-card kontak-card--social">
+              <div class="kontak-card__top">
+                <p class="kontak-card__label kontak-card__label--muted">
+                  Tautan &amp; Profil
+                </p>
+                <span class="kontak-card__active">3 TAUTAN AKTIF</span>
+              </div>
+
+              <div class="contact-socials" id="contactSocialList"></div>
+
+              <p class="kontak-card__social-note">
+                Silakan jelajahi repositori kode di GitHub, riwayat belajar dan
+                kredensial di LinkedIn, atau sapa langsung melalui Instagram.
+              </p>
+            </article>
+          </div>
+
+          <div class="kontak__status-strip">
+            <p>SOFTWARE DEVELOPER · RPL · PEMECAH MASALAH KREATIF</p>
+            <p>JAKARTA BARAT, INDONESIA · PORTOFOLIO / 2026</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="footer">
+      <div class="site-footer__inner">
+        <div class="site-footer__top">
+          <button
+            class="footer-brand"
+            id="footerBrand"
+            type="button"
+            aria-label="Ahmad Hasan Habibie"
+          >
+            <span class="footer-brand__logo" aria-hidden="true">AH</span>
+            <span class="footer-brand__name">Ahmad Hasan<br />Habibie</span>
+          </button>
+
+          <p class="site-footer__tagline">
+            <strong>Portofolio Pengembang Pribadi.</strong><br />
+            <span>Karya saya. Perjalanan saya. Dunia digital kecil saya.</span>
+          </p>
+
+          <a class="footer-top" href="#beranda" data-nav-link>
+            <span>Kembali ke Atas</span>
+            <span class="footer-top__icon" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                focusable="false"
+              >
+                <path d="M12 19V5M5 12l7-7 7 7"></path>
+              </svg>
+            </span>
+          </a>
+        </div>
+
+        <div class="site-footer__bottom">
+          <p>
+            © <span id="footerYear">2026</span> Ahmad Hasan Habibie. Hak cipta
+            dilindungi.
+          </p>
+          <p class="site-footer__credit">
+            Dirancang &amp; dibangun dengan niat — HTML · CSS · JS
+          </p>
+          <div class="footer-socials" id="footerSocials"></div>
+        </div>
+
+        <p class="site-footer__easter" id="footerEasterEgg" hidden>
+          ✳ Kamu menemukan pesan kecilnya. Rasa ingin tahu selalu membawa ke hal
+          baru.
+        </p>
+      </div>
+    </footer>
+
+    <div class="drawer" id="mobileDrawer" aria-hidden="true" inert>
+      <button
+        class="drawer__backdrop"
+        type="button"
+        data-drawer-close
+        tabindex="-1"
+        aria-label="Tutup menu"
+      ></button>
+
+      <aside
+        class="drawer__panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="drawerTitle"
+      >
+        <div class="drawer__head">
+          <a
+            class="brand brand--drawer"
+            href="#beranda"
+            data-nav-link
+            aria-label="Ahmad Hasan Habibie — kembali ke beranda"
+          >
+            <span class="brand__logo" aria-hidden="true">AH</span>
+            <span class="brand__text">
+              <strong>Ahmad Hasan Habibie</strong>
+              <span>PORTOFOLIO / 2026</span>
+            </span>
+          </a>
+
+          <button
+            class="icon-button drawer__close"
+            type="button"
+            data-drawer-close
+            aria-label="Tutup menu"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M6 6l12 12M18 6 6 18"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="drawer__body">
+          <p class="drawer__eyebrow" id="drawerTitle">NAVIGASI CEPAT</p>
+
+          <nav aria-label="Navigasi seluler">
+            <ul class="drawer__links">
+              <li>
+                <a
+                  class="drawer__link is-active"
+                  href="#beranda"
+                  data-nav-link
+                  aria-current="page"
+                  ><span>Beranda</span><span class="drawer__index">01</span></a
+                >
+              </li>
+              <li>
+                <a class="drawer__link" href="#tentang" data-nav-link
+                  ><span>Tentang</span><span class="drawer__index">02</span></a
+                >
+              </li>
+              <li>
+                <a class="drawer__link" href="#prestasi" data-nav-link
+                  ><span>Prestasi</span><span class="drawer__index">03</span></a
+                >
+              </li>
+              <li>
+                <a class="drawer__link" href="#proyek" data-nav-link
+                  ><span>Proyek</span><span class="drawer__index">04</span></a
+                >
+              </li>
+              <li>
+                <a class="drawer__link" href="#sertifikasi" data-nav-link
+                  ><span>Sertifikasi</span
+                  ><span class="drawer__index">05</span></a
+                >
+              </li>
+              <li>
+                <a class="drawer__link" href="#perjalanan" data-nav-link
+                  ><span>Perjalanan</span
+                  ><span class="drawer__index">06</span></a
+                >
+              </li>
+              <li>
+                <a class="drawer__link" href="#kontak" data-nav-link
+                  ><span>Kontak</span><span class="drawer__index">07</span></a
+                >
+              </li>
+            </ul>
+          </nav>
+        </div>
+
+        <div class="drawer__foot">
+          <a class="btn btn--primary btn--wide" href="#kontak" data-nav-link>
+            <span class="btn__label">Mari Bicara</span>
+            <span class="btn__icon" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                focusable="false"
+              >
+                <path d="M7 17 17 7M8 7h9v9"></path>
+              </svg>
+            </span>
+          </a>
+          <p class="drawer__meta">
+            JAKARTA BARAT, INDONESIA<br />PORTOFOLIO / 2026
+          </p>
+        </div>
+      </aside>
+    </div>
+
+    <div class="palette" id="commandPalette" aria-hidden="true" inert>
+      <button
+        class="palette__backdrop"
+        type="button"
+        data-palette-close
+        tabindex="-1"
+        aria-label="Tutup pencarian"
+      ></button>
+
+      <section
+        class="palette__panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="paletteTitle"
+      >
+        <h2 class="sr-only" id="paletteTitle">Pencarian navigasi</h2>
+
+        <div class="palette__search">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.5-3.5"></path>
+          </svg>
+
+          <input
+            class="palette__input"
+            id="paletteInput"
+            type="text"
+            role="combobox"
+            aria-expanded="false"
+            aria-controls="paletteResults"
+            aria-autocomplete="list"
+            aria-label="Cari halaman atau bagian"
+            placeholder="Cari halaman atau bagian..."
+            autocomplete="off"
+            spellcheck="false"
+            enterkeyhint="go"
+          />
+
+          <button
+            class="icon-button palette__close"
+            type="button"
+            data-palette-close
+            aria-label="Tutup pencarian"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M6 6l12 12M18 6 6 18"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div
+          class="palette__results"
+          id="paletteResults"
+          role="listbox"
+          aria-label="Hasil pencarian navigasi"
+        ></div>
+
+        <div class="palette__hint" aria-hidden="true">
+          <span><kbd>↑</kbd><kbd>↓</kbd> jelajahi</span>
+          <span><kbd>Enter</kbd> buka</span>
+          <span><kbd>Esc</kbd> tutup</span>
+        </div>
+      </section>
+    </div>
+
+    <div class="lightbox" id="achievementLightbox" aria-hidden="true" inert>
+      <button
+        class="lightbox__backdrop"
+        type="button"
+        data-lightbox-close
+        tabindex="-1"
+        aria-label="Tutup pratinjau sertifikat"
+      ></button>
+
+      <section
+        class="lightbox__panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="lightboxTitle"
+      >
+        <header class="lightbox__head">
+          <div class="lightbox__heading">
+            <p class="lightbox__eyebrow">
+              <span id="lightboxCounter">01 / 04</span>
+              <span class="lightbox__badge" id="lightboxBadge"
+                >PRATINJAU PLACEHOLDER</span
+              >
+            </p>
+            <h2 class="lightbox__title" id="lightboxTitle">
+              Pratinjau sertifikat
+            </h2>
+          </div>
+
+          <button
+            class="icon-button lightbox__close"
+            type="button"
+            data-lightbox-close
+            aria-label="Tutup pratinjau sertifikat"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M6 6l12 12M18 6 6 18"></path>
+            </svg>
+          </button>
+        </header>
+
+        <div class="lightbox__stage">
+          <button
+            class="lightbox__nav lightbox__nav--prev"
+            type="button"
+            data-lightbox-prev
+            aria-label="Prestasi sebelumnya"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M15 5l-7 7 7 7"></path>
+            </svg>
+          </button>
+
+          <div class="lightbox__viewport" id="lightboxViewport">
+            <div
+              class="lightbox__canvas"
+              id="lightboxCanvas"
+              data-cert-frame
+            ></div>
+          </div>
+
+          <button
+            class="lightbox__nav lightbox__nav--next"
+            type="button"
+            data-lightbox-next
+            aria-label="Prestasi berikutnya"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M9 5l7 7-7 7"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="lightbox__toolbar">
+          <div
+            class="lightbox__zoom"
+            role="group"
+            aria-label="Kontrol zoom sertifikat"
+          >
+            <button
+              class="lightbox__zoom-btn"
+              type="button"
+              data-lightbox-zoom-out
+              aria-label="Perkecil zoom"
+            >
+              −
+            </button>
+            <output
+              class="lightbox__zoom-value"
+              id="lightboxZoom"
+              aria-live="polite"
+              >100%</output
+            >
+            <button
+              class="lightbox__zoom-btn"
+              type="button"
+              data-lightbox-zoom-in
+              aria-label="Perbesar zoom"
+            >
+              +
+            </button>
+            <button
+              class="lightbox__zoom-btn lightbox__zoom-reset"
+              type="button"
+              data-lightbox-zoom-reset
+            >
+              Reset
+            </button>
+          </div>
+          <p class="lightbox__tip">
+            Klik dua kali untuk zoom · ← → pindah entri
+          </p>
+        </div>
+
+        <dl class="lightbox__meta" aria-label="Detail prestasi">
+          <div>
+            <dt>Penyelenggara</dt>
+            <dd id="lightboxOrganizer"></dd>
+          </div>
+          <div>
+            <dt id="lightboxResultLabel">Hasil</dt>
+            <dd id="lightboxResult"></dd>
+          </div>
+          <div id="lightboxCredentialWrap">
+            <dt>ID Kredensial</dt>
+            <dd id="lightboxCredential"></dd>
+          </div>
+          <div>
+            <dt id="lightboxDateLabel">Tanggal</dt>
+            <dd id="lightboxDate"></dd>
+          </div>
+        </dl>
+      </section>
+    </div>
+
+    <div class="proyek-modal" id="proyekModal" aria-hidden="true" inert>
+      <button
+        class="proyek-modal__backdrop"
+        type="button"
+        data-proyek-close
+        tabindex="-1"
+        aria-label="Tutup detail proyek"
+      ></button>
+
+      <section
+        class="proyek-modal__panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="proyekModalTitle"
+      >
+        <header class="proyek-modal__top">
+          <p class="proyek-modal__label" id="proyekModalLabel">
+            FILE PROYEK / 01
+          </p>
+
+          <div class="proyek-modal__nav">
+            <button
+              class="proyek-modal__nav-btn"
+              type="button"
+              data-proyek-prev
+            >
+              ← Sebelumnya
+            </button>
+            <button
+              class="proyek-modal__nav-btn"
+              type="button"
+              data-proyek-next
+            >
+              Berikutnya →
+            </button>
+            <button
+              class="proyek-modal__close"
+              type="button"
+              data-proyek-close
+              aria-label="Tutup detail proyek"
+            >
+              ×
+            </button>
+          </div>
+        </header>
+
+        <div class="proyek-modal__body" id="proyekModalBody"></div>
+      </section>
+    </div>
+
+    <div
+      class="copy-toast"
+      id="copyToast"
+      role="status"
+      aria-live="polite"
+    ></div>
+  </body>
+</html>
