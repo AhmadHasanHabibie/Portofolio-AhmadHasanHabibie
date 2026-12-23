@@ -5,5 +5,5 @@
 window.PORTFOLIO_MEDIA = window.PORTFOLIO_MEDIA || {};
 
 window.PORTFOLIO_MEDIA.tentang = {
-  profileImage: "saya_2.png"
+  profileImage: "saya_2.webp"
 };

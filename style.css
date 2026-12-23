@@ -4,7 +4,7 @@
   --ink: #181818;
   --blue: #2B59FF;
   --blue-deep: #1E43D6;
-  --orange: #F2542D;
+  --orange: #D23D1A;
   --yellow: #FFD447;
   --peach: #FFB89E;
   --font-display: "Archivo Black", "Arial Black", Impact, sans-serif;
@@ -711,7 +711,6 @@ main[id] {
     rotateX(var(--tilt-x, 0deg))
     rotateY(var(--tilt-y, 0deg));
   transition: transform 0.55s var(--ease-out);
-  will-change: transform;
 }
 
 .id-stack.is-tilting {
@@ -993,7 +992,6 @@ main[id] {
   flex-shrink: 0;
   width: max-content;
   animation: marqueeScroll 24s linear infinite;
-  will-change: transform;
 }
 
 .marquee:hover .marquee__track {
@@ -1665,7 +1663,6 @@ main[id] {
   transition:
     transform 0.5s var(--ease-out),
     box-shadow 0.3s ease;
-  will-change: transform;
 }
 
 .about-photo:hover .photo-frame {
@@ -2765,7 +2762,7 @@ main[id] {
 
 .proyek__dot--orange { background: var(--orange); }
 .proyek__dot--yellow { background: var(--yellow); }
-.proyek__dot--green { background: #3A9D78; }
+.proyek__dot--green { background: #2B7A5D; }
 
 .proyek__slug {
   overflow: hidden;
@@ -2827,7 +2824,7 @@ main[id] {
   opacity: 1;
 }
 
-.proyek__img-wrap.is-loaded + .pj-visual {
+.proyek__img-wrap:not(.is-missing) + .pj-visual {
   display: none;
 }
 
@@ -2997,7 +2994,7 @@ main[id] {
 .pj-phone__bars i {
   width: 5px;
   border-radius: 1px;
-  background: #3A9D78;
+  background: #2B7A5D;
 }
 
 .pj-phone__bars i:nth-child(1) { height: 40%; }
@@ -3006,7 +3003,7 @@ main[id] {
 .pj-phone__bars i:nth-child(4) { height: 100%; }
 
 /* 02 IOTR Smartbell */
-.pj-visual--iotr { background: #3A9D78; }
+.pj-visual--iotr { background: #2B7A5D; }
 
 .pj-iot {
   position: absolute;
@@ -3231,7 +3228,7 @@ main[id] {
 }
 
 .pj-term__bar i:nth-child(2) { background: var(--yellow); }
-.pj-term__bar i:nth-child(3) { background: #3A9D78; }
+.pj-term__bar i:nth-child(3) { background: #2B7A5D; }
 
 .pj-term__bar span {
   margin-left: 6px;
@@ -4496,6 +4493,10 @@ main[id] {
 }
 
 [data-cert-frame].is-image-missing > .cert-photo {
+  display: none;
+}
+
+[data-cert-frame].has-photo .cert-ph {
   display: none;
 }
 
@@ -7460,7 +7461,7 @@ main[id] {
   display: block;
   width: 7.7%;
   height: 100%;
-  background: linear-gradient(90deg, #FFD447, #F2542D);
+  background: linear-gradient(90deg, #FFD447, #D23D1A);
   border-radius: 999px;
   transition: width 0.25s var(--ease-out);
 }
@@ -7759,7 +7760,7 @@ main[id] {
 }
 
 .journey-step__highlight--live {
-  background: #18A979;
+  background: #0D7C55;
 }
 
 .journey-step__desc {
@@ -8144,12 +8145,12 @@ main[id] {
 }
 
 .kontak-card__badge.is-active {
-  background: #18A979;
+  background: #0D7C55;
 }
 
 .kontak-card__active {
   padding: 3px 8px;
-  border: 1.5px solid #18A979;
+  border: 1.5px solid #0D7C55;
   border-radius: 999px;
   color: #6EE7B7;
   font-family: var(--font-mono);
@@ -8301,7 +8302,7 @@ main[id] {
   width: 8px;
   height: 8px;
   flex: 0 0 8px;
-  background: #18A979;
+  background: #0D7C55;
   border: 1.5px solid var(--ink);
   border-radius: 50%;
 }
@@ -8628,7 +8629,7 @@ main[id] {
 }
 
 /* ============================================================
-   SLOT FOTO OPSIONAL (pages/*/foto.js)
+   SLOT FOTO OPSIONAL (pages/.../foto.js)
    ============================================================ */
 
 .id-card__photo {

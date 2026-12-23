@@ -3,11 +3,39 @@
 
   document.documentElement.classList.add('js');
 
+  const IMAGE_DIMENSIONS = {
+    'saya.webp': [732, 1204],
+    'saya_2.webp': [720, 960],
+    'Lks.webp': [960, 1280],
+    'divya.webp': [1080, 734],
+    'iyac.webp': [1127, 811],
+    'robotik.webp': [1168, 825],
+    'Altera.webp': [1280, 800],
+    'Backend.webp': [1280, 800],
+    'Iotr.webp': [1280, 800],
+    'Tokobii.webp': [1280, 800],
+    'ai.webp': [1080, 742],
+    'cysec.webp': [1080, 760],
+    'fullstack.webp': [1080, 827],
+    'idn.webp': [1200, 900],
+    'microsoft.webp': [1080, 750],
+    'samsung.webp': [1080, 606]
+  };
+
+  function getImageDimensions(path) {
+    const file = String(path || '').split('/').pop();
+    return IMAGE_DIMENSIONS[file] || null;
+  }
+
+  function imageSizeAttrs(path) {
+    const dimensions = getImageDimensions(path);
+    return dimensions ? ` width="${dimensions[0]}" height="${dimensions[1]}"` : '';
+  }
+
   // ============================================================
   // KONFIGURASI KONTAK
   // ------------------------------------------------------------
-  // - Ganti email dengan alamat asli sebelum rilis. Selama masih
-  //   mengandung "example.com", badge otomatis PLACEHOLDER.
+  // - Email kosong atau masih mengandung "example.com" memicu badge PLACEHOLDER.
   // - URL sosial dipakai oleh kartu kontak DAN pill footer.
   // ============================================================
   const CONTACT_CONFIG = {
@@ -37,7 +65,7 @@
         handle: '@biie_25',
         note: 'Aktivitas & keseharian',
         url: 'https://www.instagram.com/biie_25/',
-        accent: '#F2542D',
+        accent: '#D23D1A',
         iconColor: '#FFFBF2'
       }
     ]
@@ -85,7 +113,7 @@
       credentialId: '',
       description: 'Bersama tim merakit dan menguji langsung secara luring perangkat bel pintar berbasis komunikasi lokal ESP32, panel surya adaptif cahaya, layar sentuh, serta sensor gas, api, dan suhu ruangan.',
       featured: true,
-      accent: '#F2542D',
+      accent: '#D23D1A',
       // image: "assets/sertifikat/iotr-smartbell-2026.jpg"
       image: ''
     },
@@ -123,7 +151,7 @@
       credentialId: 'NO.00350026-JN.IYAC.FLI.XXXV.2026',
       description: 'Meraih penghargaan bidang Informatika pada Indonesian Youth Academic Competition (IYAC) tingkat nasional yang dilaksanakan secara daring.',
       featured: false,
-      accent: '#18A979',
+      accent: '#0D7C55',
       // image: "assets/sertifikat/iyac-2026.jpg"
       image: ''
     }
@@ -133,7 +161,7 @@
     {
       id: 'altera',
       tags: ['android'],
-      chip: '#F2542D',
+      chip: '#D23D1A',
       nomor: '01',
       slugTopBar: 'altera-edu.app',
       accent: '#2B59FF',
@@ -157,10 +185,10 @@
     {
       id: 'iotr-smartbell',
       tags: ['iot'],
-      chip: '#3A9D78',
+      chip: '#2B7A5D',
       nomor: '02',
       slugTopBar: 'iotr-smartbell.ino',
-      accent: '#3A9D78',
+      accent: '#2B7A5D',
       kategori: 'IoT & Robotika / Sistem Embedded',
       judul: 'IOTR Smartbell',
       tagline: 'Bel pintar terjangkau dengan komunikasi lokal dan suplai daya panel surya.',
@@ -267,7 +295,7 @@
       credentialUrl: '',
       // image: "assets/sertifikasi/dicoding-nov2025.jpg"
       image: '',
-      accent: '#3A9D78',
+      accent: '#2B7A5D',
       note: 'Sertifikasi kompetensi teknis terbitan Dicoding Indonesia. Lengkapi nama kelas spesifik sesuai sertifikat.'
     },
     {
@@ -282,7 +310,7 @@
       credentialUrl: '',
       // image: "assets/sertifikasi/idnetworkers-se.jpg"
       image: '',
-      accent: '#F2542D',
+      accent: '#D23D1A',
       note: 'Program beasiswa pembelajaran Software Engineering selama dua bulan untuk memperkuat fondasi rekayasa perangkat lunak.'
     },
     {
@@ -1209,14 +1237,14 @@
 
   function renderPlaceholder(item, context) {
     const copy = getAchievementCopy(item);
-    const accent = escapeHTML(item.accent || '#F2542D');
+    const accent = escapeHTML(item.accent || '#D23D1A');
     const credential = item.credentialId
       ? escapeHTML(item.credentialId)
       : 'Belum dicantumkan';
 
     if (context === 'mini') {
       return `
-        <span class="cert-ph cert-ph--mini" style="--ach-accent: ${accent};" aria-hidden="true">
+        <span class="cert-ph cert-ph--mini" style="--ach-accent: ${accent};">
           <span class="cert-ph__shape"></span>
           <span class="cert-ph__mini-top">
             <span>SERTIFIKAT</span>
@@ -1236,7 +1264,7 @@
     }
 
     return `
-      <span class="cert-ph cert-ph--full cert-ph--${escapeHTML(context)}" style="--ach-accent: ${accent};" aria-hidden="true">
+      <span class="cert-ph cert-ph--full cert-ph--${escapeHTML(context)}" style="--ach-accent: ${accent};">
         <span class="cert-ph__shape"></span>
         <span class="cert-ph__shape cert-ph__shape--two"></span>
         <span class="cert-ph__top">
@@ -1273,11 +1301,11 @@
     }
 
     const isLightbox = context === 'lightbox';
-    const alt = isLightbox ? `Sertifikat ${item.title} — ${item.result}` : '';
+    const alt = `Sertifikat ${item.title} — ${item.result}`;
 
     return `
       ${renderPlaceholder(item, context)}
-      <img class="cert-photo" src="${escapeHTML(imagePath)}" alt="${escapeHTML(alt)}" loading="${isLightbox ? 'eager' : 'lazy'}" decoding="async" draggable="false">
+      <img class="cert-photo" src="${escapeHTML(imagePath)}" alt="${escapeHTML(alt)}"${imageSizeAttrs(imagePath)} loading="${isLightbox ? 'eager' : 'lazy'}" decoding="async" draggable="false">
     `;
   }
 
@@ -1297,20 +1325,24 @@
         return;
       }
 
+      const markLoaded = () => {
+        frame.classList.remove('is-image-missing');
+        frame.classList.add('has-photo');
+      };
+
       const markMissing = () => {
         if (frame.classList.contains('is-image-missing')) {
           return;
         }
 
+        frame.classList.remove('has-photo');
         frame.classList.add('is-image-missing');
-
-        console.warn(`[Portofolio] Foto gagal dimuat: ${image.getAttribute('src')} — kembali ke placeholder.`);
 
         const preview = frame.closest('.ach-preview');
         if (preview) {
           const hint = preview.querySelector('[data-cert-hint]');
           if (hint) {
-            hint.textContent = 'File foto tidak ditemukan — periksa path di script.js';
+            hint.textContent = 'Berkas gambar belum tersedia.';
           }
         }
 
@@ -1320,8 +1352,11 @@
       };
 
       image.addEventListener('error', markMissing, { once: true });
+      image.addEventListener('load', markLoaded, { once: true });
 
-      if (image.complete && image.naturalWidth === 0) {
+      if (image.complete && image.naturalWidth > 0) {
+        markLoaded();
+      } else if (image.complete && image.naturalWidth === 0) {
         markMissing();
       }
     });
@@ -1329,25 +1364,26 @@
 
   function renderPreviewMarkup(item) {
     const hasImage = Boolean(String(item.image || '').trim());
-    const accent = escapeHTML(item.accent || '#F2542D');
+    const accent = escapeHTML(item.accent || '#D23D1A');
     const hint = hasImage
       ? 'Foto sertifikat asli — klik untuk perbesar'
-      : 'Slot foto siap — isi path di script.js';
-    const label = `Perbesar sertifikat ${item.title} — ${item.result}`;
+      : 'Pratinjau sertifikat belum tersedia';
+    const star = item.featured ? 'UNGGULAN' : 'PENGHARGAAN';
+    const label = `${star} ${item.mode} ${item.year} ${hint} Perbesar — Sertifikat ${item.title} — ${item.result}`;
 
     return `
       <div class="ach-col ach-col--preview">
         <button class="ach-preview" type="button" data-lightbox-open="${escapeHTML(item.id)}" aria-label="${escapeHTML(label)}">
           <span class="ach-preview__top">
-            <span class="ach-pill ach-pill--star">${item.featured ? 'UNGGULAN' : 'PENGHARGAAN'}</span>
+            <span class="ach-pill ach-pill--star">${star}</span>
             <span class="ach-pill ach-pill--mode">${escapeHTML(item.mode)}</span>
             <span class="ach-pill ach-pill--year">${escapeHTML(item.year)}</span>
           </span>
           <span class="ach-frame-wrap">
-            <span class="ach-frame" data-cert-frame style="--ach-accent: ${accent};">
+            <span class="ach-frame${hasImage ? ' has-photo' : ''}" data-cert-frame style="--ach-accent: ${accent};">
               ${renderCertificate(item, 'preview')}
             </span>
-            <span class="ach-preview__zoom" aria-hidden="true">Perbesar ↗</span>
+            <span class="ach-preview__zoom">Perbesar ↗</span>
           </span>
           <span class="ach-preview__hint">
             <span class="ach-preview__hint-dot" aria-hidden="true"></span>
@@ -1450,7 +1486,7 @@
           ${entries}
         </div>
 
-        <p class="ach-index__note">Gambar placeholder diberi label jujur sampai file sertifikat asli dimasukkan di script.js. Tidak ada hasil atau gelar yang dilebih-lebihkan.</p>
+        <p class="ach-index__note">Piagam ditampilkan apa adanya sesuai dokumen asli. Tidak ada hasil atau gelar yang dilebih-lebihkan.</p>
       </aside>
     `;
   }
@@ -1490,11 +1526,12 @@
       const copy = getAchievementCopy(item);
       const isActive = item.id === selectedAchievementId;
       const isMuted = activeFilter !== 'all' && !matchesFilter(item, activeFilter);
-      const label = `Tampilkan ${item.title} — ${item.result}${isMuted ? ' (di luar filter aktif)' : ''}`;
+      const hasImage = Boolean(String(item.image || '').trim());
+      const label = `${copy.indexTitle} — ${copy.indexResult} — ${item.year}${isMuted ? ' (di luar filter aktif)' : ''}. Tampilkan prestasi ini`;
 
       return `
         <button class="ach-mini${isActive ? ' is-active' : ''}${isMuted ? ' is-muted' : ''}" type="button" data-feature-select="${escapeHTML(item.id)}" aria-pressed="${isActive}" aria-label="${escapeHTML(label)}">
-          <span class="ach-mini__thumb" data-cert-frame>
+          <span class="ach-mini__thumb${hasImage ? ' has-photo' : ''}" data-cert-frame>
             ${renderCertificate(item, 'mini')}
           </span>
           <span class="ach-mini__body">
@@ -1518,7 +1555,7 @@
   function renderProjectPlaceholder(item) {
     if (item.id === 'altera') {
       return `
-        <div class="pj-visual pj-visual--altera" aria-hidden="true">
+        <div class="pj-visual pj-visual--altera">
           <span class="pj-orb"></span>
           <div class="pj-phones">
             <div class="pj-phone pj-phone--a">
@@ -1543,7 +1580,7 @@
 
     if (item.id === 'iotr-smartbell') {
       return `
-        <div class="pj-visual pj-visual--iotr" aria-hidden="true">
+        <div class="pj-visual pj-visual--iotr">
           <span class="pj-orb"></span>
           <div class="pj-iot">
             <div class="pj-esp">
@@ -1566,7 +1603,7 @@
 
     if (item.id === 'tokobi') {
       return `
-        <div class="pj-visual pj-visual--tokobi" aria-hidden="true">
+        <div class="pj-visual pj-visual--tokobi">
           <div class="pj-shop">
             <div class="pj-shop__bar">
               <span>TOKOBI</span>
@@ -1594,7 +1631,7 @@
     }
 
     return `
-      <div class="pj-visual pj-visual--backend" aria-hidden="true">
+      <div class="pj-visual pj-visual--backend">
         <div class="pj-term">
           <div class="pj-term__bar"><i></i><i></i><i></i><span>backend-pkl.go</span></div>
           <div class="pj-term__body">
@@ -1621,7 +1658,7 @@
 
     return `
       <span class="proyek__img-wrap${fit === 'contain' ? ' proyek__img-wrap--contain' : ''}">
-        <img class="proyek__img" src="${escapeHTML(imagePath)}" alt="${escapeHTML(item.judul)}" loading="${context === 'modal' ? 'eager' : 'lazy'}" decoding="async" draggable="false" style="object-fit: ${fit};">
+        <img class="proyek__img" src="${escapeHTML(imagePath)}" alt="Tampilan proyek ${escapeHTML(item.judul)}"${imageSizeAttrs(imagePath)} loading="${context === 'modal' ? 'eager' : 'lazy'}" decoding="async" draggable="false" style="object-fit: ${fit};">
       </span>
       ${placeholder}
     `;
@@ -1648,15 +1685,13 @@
 
         wrap.classList.add('is-missing');
 
-        console.warn(`[Portofolio] Foto gagal dimuat: ${image.getAttribute('src')} — kembali ke placeholder.`);
-
         const scope = wrap.closest('.proyek__frame') || wrap.closest('.proyek-modal__media');
         const caption = scope ? scope.querySelector('.proyek__caption-bar') : null;
 
         if (caption) {
           caption.classList.remove('proyek__caption-bar--image');
           caption.classList.add('proyek__caption-bar--placeholder');
-          caption.innerHTML = '<span class="proyek__cap-main"><i class="proyek__cap-dot"></i>Visual placeholder — slot foto siap diisi</span><span class="proyek__cap-side">ISI DI SCRIPT.JS</span>';
+          caption.innerHTML = '<span class="proyek__cap-main"><i class="proyek__cap-dot"></i>Visual proyek belum tersedia</span><span class="proyek__cap-side">LIHAT DETAIL</span>';
         }
       };
 
@@ -1684,7 +1719,7 @@
 
     proyekGrid.innerHTML = list.map((item) => {
       const hasImage = Boolean(String(item.image || '').trim());
-      const chipInk = item.chip === '#181818' ? '#FFFBF2' : '#181818';
+      const chipInk = item.chip === '#FFD447' ? '#181818' : '#FFFBF2';
       const metaKey = item.meta.fokus ? 'Fokus'
         : item.meta.konteks ? 'Konteks'
           : item.meta.capaian ? 'Capaian'
@@ -1717,8 +1752,8 @@
               </div>
 
               <div class="proyek__caption-bar ${hasImage ? 'proyek__caption-bar--image' : 'proyek__caption-bar--placeholder'}">
-                <span class="proyek__cap-main"><i class="proyek__cap-dot"></i>${hasImage ? 'Dokumentasi / tampilan proyek' : 'Visual placeholder — slot foto siap diisi'}</span>
-                <span class="proyek__cap-side">${hasImage ? 'KLIK UNTUK DETAIL' : 'ISI DI SCRIPT.JS'}</span>
+                <span class="proyek__cap-main"><i class="proyek__cap-dot"></i>${hasImage ? 'Dokumentasi / tampilan proyek' : 'Visual proyek belum tersedia'}</span>
+                <span class="proyek__cap-side">${hasImage ? 'KLIK UNTUK DETAIL' : 'LIHAT DETAIL'}</span>
               </div>
             </div>
           </div>
@@ -1819,7 +1854,7 @@
 
       ${item.gallery && item.gallery.length ? `
         <div class="proyek-modal__gallery">
-          ${item.gallery.map((src) => `<img src="${escapeHTML(src)}" alt="Tangkapan layar tambahan ${escapeHTML(item.judul)}" loading="lazy" decoding="async">`).join('')}
+          ${item.gallery.map((src) => `<img src="${escapeHTML(src)}" alt="Tangkapan layar tambahan ${escapeHTML(item.judul)}"${imageSizeAttrs(src)} loading="lazy" decoding="async">`).join('')}
         </div>
       ` : ''}
 
@@ -1994,7 +2029,7 @@
 
   function renderCertificationThumb(cert) {
     return `
-      <span class="cert-thumb" style="--ach-accent: ${escapeHTML(cert.accent || '#2B59FF')};" aria-hidden="true">
+      <span class="cert-thumb" style="--ach-accent: ${escapeHTML(cert.accent || '#2B59FF')};">
         <span class="cert-thumb__inner">
           <span class="cert-thumb__bar"></span>
           <span class="cert-thumb__ribbon">SIAP DIISI</span>
@@ -2012,7 +2047,7 @@
     const credential = cert.credentialId ? escapeHTML(cert.credentialId) : 'Belum dicantumkan';
 
     const placeholder = `
-      <span class="cert-ph cert-ph--full cert-ph--${escapeHTML(context)}" style="--ach-accent: ${accent};" aria-hidden="true">
+      <span class="cert-ph cert-ph--full cert-ph--${escapeHTML(context)}" style="--ach-accent: ${accent};">
         <span class="cert-ph__shape"></span>
         <span class="cert-ph__shape cert-ph__shape--two"></span>
         <span class="cert-ph__top">
@@ -2047,7 +2082,7 @@
 
     return `
       ${placeholder}
-      <img class="cert-photo" src="${escapeHTML(imagePath)}" alt="Sertifikat ${escapeHTML(cert.title)}" loading="${context === 'lightbox' ? 'eager' : 'lazy'}" decoding="async" draggable="false">
+      <img class="cert-photo" src="${escapeHTML(imagePath)}" alt="Sertifikat ${escapeHTML(cert.title)}"${imageSizeAttrs(imagePath)} loading="${context === 'lightbox' ? 'eager' : 'lazy'}" decoding="async" draggable="false">
     `;
   }
 
@@ -2061,7 +2096,7 @@
 
     certGrid.innerHTML = list.map((cert) => {
       const hasImage = Boolean(String(cert.image || '').trim());
-      const typeBg = cert.type === 'program' ? '#FFD447' : '#F2542D';
+      const typeBg = cert.type === 'program' ? '#FFD447' : '#D23D1A';
       const typeInk = cert.type === 'program' ? '#181818' : '#FFFBF2';
       const issuerColor = cert.type === 'program' ? 'var(--orange)' : 'var(--blue)';
       const label = `Perbesar sertifikat ${cert.title}`;
@@ -2070,8 +2105,8 @@
         <article class="cert-card" data-cert-id="${escapeHTML(cert.id)}">
           <button class="cert-card__media${hasImage ? ' has-photo' : ''}" type="button" data-cert-open="${escapeHTML(cert.id)}" aria-label="${escapeHTML(label)}" data-cert-frame>
             ${renderCertificationThumb(cert)}
-            ${hasImage ? `<img class="cert-photo" src="${escapeHTML(cert.image)}" alt="Sertifikat ${escapeHTML(cert.title)}" loading="lazy" decoding="async" draggable="false">` : ''}
-            <span class="cert-card__zoom" aria-hidden="true">Perbesar ↗</span>
+            ${hasImage ? `<img class="cert-photo" src="${escapeHTML(cert.image)}" alt="Sertifikat ${escapeHTML(cert.title)}"${imageSizeAttrs(cert.image)} loading="lazy" decoding="async" draggable="false">` : ''}
+            <span class="cert-card__zoom">Perbesar ↗</span>
           </button>
 
           <div class="cert-card__body">
@@ -2135,7 +2170,7 @@
     }
 
     if (lightboxBadge) {
-      lightboxBadge.textContent = hasImage ? 'FOTO ASLI' : 'PRATINJAU PLACEHOLDER';
+      lightboxBadge.textContent = hasImage ? 'FOTO ASLI' : 'PRATINJAU SERTIFIKAT';
       lightboxBadge.classList.toggle('is-photo', hasImage);
     }
 
@@ -2508,7 +2543,7 @@
     }
 
     if (lightboxBadge) {
-      lightboxBadge.textContent = hasImage ? 'FOTO ASLI' : 'PRATINJAU PLACEHOLDER';
+      lightboxBadge.textContent = hasImage ? 'FOTO ASLI' : 'PRATINJAU SERTIFIKAT';
       lightboxBadge.classList.toggle('is-photo', hasImage);
     }
 
@@ -2644,16 +2679,16 @@
   }
 
   const JOURNEY_PHASE_COLORS = {
-    'AWAL MULA': '#F2542D',
+    'AWAL MULA': '#D23D1A',
     'PENDIDIKAN': '#2B59FF',
     'PELATIHAN': '#FFD447',
-    'ORGANISASI & SKILL': '#3A9D78',
+    'ORGANISASI & SKILL': '#2B7A5D',
     'PROSES BELAJAR': '#FFB89E',
     'KOMPETISI': '#2B59FF',
-    'SERTIFIKASI': '#3A9D78',
+    'SERTIFIKASI': '#2B7A5D',
     'KARYA & KOMUNITAS': '#FFB89E',
     'SERTIFIKASI & BEASISWA': '#FFD447',
-    'ROBOTIKA & IOT': '#3A9D78',
+    'ROBOTIKA & IOT': '#2B7A5D',
     'PKL / INDUSTRI': '#181818'
   };
 
@@ -2698,7 +2733,7 @@
           <div class="journey-step__card">
             ${item.image ? `
               <span class="journey-step__photo">
-                <img src="${escapeHTML(item.image)}" alt="Dokumentasi langkah ${escapeHTML(item.step)}" loading="lazy" decoding="async">
+                <img src="${escapeHTML(item.image)}" alt="Dokumentasi langkah ${escapeHTML(item.step)}"${imageSizeAttrs(item.image)} loading="lazy" decoding="async">
               </span>
             ` : ''}
 
@@ -2977,7 +3012,10 @@
     handleJourneyScroll();
   }
 
-  const isPlaceholderEmail = (email) => !String(email || '').trim();
+  const isPlaceholderEmail = (email) => {
+    const value = String(email || '').trim();
+    return !value || /example\.com/i.test(value);
+  };
   
   function socialIcon(id) {
     const icons = {
@@ -3024,6 +3062,9 @@
     }
 
     if (contactEmailNote) {
+      contactEmailNote.textContent = placeholder
+        ? 'Alamat email belum diisi. Silakan hubungi melalui tautan sosial di samping.'
+        : '';
       contactEmailNote.hidden = !placeholder;
     }
 
@@ -3101,7 +3142,6 @@
     }
 
     const markMissing = () => {
-      console.warn(`[Portofolio] Foto gagal dimuat: ${image.getAttribute('src')} — kembali ke placeholder.`);
       image.style.display = 'none';
       image.removeAttribute('src');
 
@@ -3121,8 +3161,18 @@
     const image = document.createElement('img');
     image.className = options.className;
     image.alt = options.alt || '';
-    image.loading = 'lazy';
+
+    const dimensions = getImageDimensions(options.src);
+    if (dimensions) {
+      image.width = dimensions[0];
+      image.height = dimensions[1];
+    }
+
+    image.loading = options.loading || 'lazy';
     image.decoding = 'async';
+    if (options.fetchPriority) {
+      image.setAttribute('fetchpriority', options.fetchPriority);
+    }
     image.src = options.src;
     return image;
   }
@@ -3211,14 +3261,22 @@
     const heroPath = resolveMediaPath('pages/00-beranda', media.beranda && media.beranda.heroImage);
     const heroCard = document.querySelector('.id-card--front');
 
-    if (heroPath && heroCard && !heroCard.querySelector('.id-card__photo')) {
-      const image = createOptionalImage({ className: 'id-card__photo', alt: 'Ahmad Hasan Habibie', src: heroPath });
-      const monogram = heroCard.querySelector('.id-card__monogram');
+    if (heroPath && heroCard) {
+      let image = heroCard.querySelector('.id-card__photo');
 
-      if (monogram) {
-        monogram.after(image);
+      if (image) {
+        if (image.getAttribute('src') !== heroPath) {
+          image.setAttribute('src', heroPath);
+        }
       } else {
-        heroCard.appendChild(image);
+        image = createOptionalImage({ className: 'id-card__photo', alt: 'Foto Ahmad Hasan Habibie', src: heroPath, loading: 'eager', fetchPriority: 'high' });
+        const monogram = heroCard.querySelector('.id-card__monogram');
+
+        if (monogram) {
+          monogram.after(image);
+        } else {
+          heroCard.appendChild(image);
+        }
       }
 
       heroCard.classList.add('has-photo');
@@ -3229,7 +3287,7 @@
     const photoFrame = document.querySelector('.about-photo .photo-frame');
 
     if (profilePath && photoFrame && !photoFrame.querySelector('.photo-frame__img')) {
-      const image = createOptionalImage({ className: 'photo-frame__img', alt: 'Potret Ahmad Hasan Habibie', src: profilePath });
+      const image = createOptionalImage({ className: 'photo-frame__img', alt: 'Potret Ahmad Hasan Habibie', src: profilePath, loading: 'lazy' });
       photoFrame.appendChild(image);
       photoFrame.classList.add('has-photo');
       bindOptionalImage(image, () => photoFrame.classList.remove('has-photo'));
@@ -3446,8 +3504,14 @@
     }
   });
 
-  if (/Mac|iPhone|iPad|iPod/i.test(`${navigator.platform} ${navigator.userAgent}`)) {
-    shortcutLabel.textContent = '⌘ K';
+  const shortcutText = /Mac|iPhone|iPad|iPod/i.test(`${navigator.platform} ${navigator.userAgent}`) ? '⌘ K' : 'Ctrl K';
+
+  if (shortcutLabel) {
+    shortcutLabel.textContent = shortcutText;
+  }
+
+  if (searchTrigger) {
+    searchTrigger.setAttribute('aria-label', `Cari ${shortcutText}`);
   }
 
   const handleDesktopChange = (event) => {

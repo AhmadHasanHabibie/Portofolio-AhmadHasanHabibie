@@ -5,8 +5,8 @@
 window.PORTFOLIO_MEDIA = window.PORTFOLIO_MEDIA || {};
 
 window.PORTFOLIO_MEDIA.prestasi = {
-  "lks-2026": { image: "Lks.jpeg" },
-  "iotr-smartbell-2026": { image: "robotik.png" },
-  "divya-informatika-2025": { image: "divya.jpeg" },
-  "iyac-2026": { image: "iyac.png" }
+  "lks-2026": { image: "Lks.webp" },
+  "iotr-smartbell-2026": { image: "robotik.webp" },
+  "divya-informatika-2025": { image: "divya.webp" },
+  "iyac-2026": { image: "iyac.webp" }
 };

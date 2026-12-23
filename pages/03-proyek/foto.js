@@ -8,8 +8,8 @@
 window.PORTFOLIO_MEDIA = window.PORTFOLIO_MEDIA || {};
 
 window.PORTFOLIO_MEDIA.proyek = {
-  altera: { image: "Altera.jpeg", gallery: [], fit: "", githubUrl: "", liveUrl: "" },
-  "iotr-smartbell": { image: "Iotr.jpeg", gallery: [], fit: "", githubUrl: "", liveUrl: "" },
-  tokobi: { image: "Tokobii.jpeg", gallery: [], fit: "", githubUrl: "", liveUrl: "" },
-  "backend-pkl": { image: "Backend.jpeg", gallery: [], fit: "", githubUrl: "", liveUrl: "" }
+  altera: { image: "Altera.webp", gallery: [], fit: "", githubUrl: "", liveUrl: "" },
+  "iotr-smartbell": { image: "Iotr.webp", gallery: [], fit: "", githubUrl: "", liveUrl: "" },
+  tokobi: { image: "Tokobii.webp", gallery: [], fit: "", githubUrl: "", liveUrl: "https://tokobiie.my.id/shop" },
+  "backend-pkl": { image: "Backend.webp", gallery: [], fit: "", githubUrl: "", liveUrl: "" }
 };

@@ -5,5 +5,5 @@
 window.PORTFOLIO_MEDIA = window.PORTFOLIO_MEDIA || {};
 
 window.PORTFOLIO_MEDIA.beranda = {
-  heroImage: "saya.jpeg"
+  heroImage: "saya.webp"
 };

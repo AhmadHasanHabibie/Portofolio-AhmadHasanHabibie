@@ -5,10 +5,10 @@
 window.PORTFOLIO_MEDIA = window.PORTFOLIO_MEDIA || {};
 
 window.PORTFOLIO_MEDIA.sertifikasi = {
-  "dicoding-fabric": { image: "microsoft.png", credentialUrl: "" },
-  "dicoding-2025": { image: "ai.png", credentialUrl: "" },
-  "idnetworkers-se": { image: "idn.png", credentialUrl: "" },
-  "samsung-innovation": { image: "samsung.png", credentialUrl: "" },
-  "itbox-fullstack": { image: "fullstack.png", credentialUrl: "" },
-  "programming-hub-cyber": { image: "cysec.png", credentialUrl: "" }
+  "dicoding-fabric": { image: "microsoft.webp", credentialUrl: "" },
+  "dicoding-2025": { image: "ai.webp", credentialUrl: "" },
+  "idnetworkers-se": { image: "idn.webp", credentialUrl: "" },
+  "samsung-innovation": { image: "samsung.webp", credentialUrl: "" },
+  "itbox-fullstack": { image: "fullstack.webp", credentialUrl: "" },
+  "programming-hub-cyber": { image: "cysec.webp", credentialUrl: "" }
 };
