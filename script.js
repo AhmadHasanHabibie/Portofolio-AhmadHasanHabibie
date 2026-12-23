@@ -211,10 +211,10 @@
       tags: ['ecommerce'],
       chip: '#FFD447',
       nomor: '03',
-      slugTopBar: 'tokobi.store',
+      slugTopBar: 'tokobii.store',
       accent: '#FFD447',
       kategori: 'E-Commerce / Solusi Usaha Keluarga',
-      judul: 'TOKOBI',
+      judul: 'TOKOBII',
       tagline: 'Aplikasi toko daring yang dirancang untuk membantu usaha ibu saya.',
       deskripsi: 'Dibangun saat kelas XI sebagai langkah menerapkan ilmu pemrograman untuk kebutuhan nyata di lingkungan sekitar. Proyek ini mengajarkan bagaimana merancang alur transaksi dan tampilan aplikasi yang sederhana agar mudah digunakan oleh pemilik usaha maupun pembeli.',
       stack: ['E-Commerce', 'Pengembangan Aplikasi', 'UI/UX Sederhana'],
@@ -478,10 +478,10 @@
       phase: 'KARYA & KOMUNITAS',
       groups: ['karya', 'belajar'],
       title: 'Membangun Produk Nyata & Ikut Komunitas',
-      shortLabel: 'TOKOBI, Altera, ITSEC & GDG',
+      shortLabel: 'TOKOBII, Altera, ITSEC & GDG',
       highlight: '',
-      desc: 'Mengembangkan TOKOBI (aplikasi toko daring untuk usaha ibu), merancang Altera (Altera-edu) untuk belajar UTBK gratis berbantuan AI, serta mengeksplorasi konsep Retrace. Juga aktif mengikuti seminar teknologi di kantor ITSEC dan Google Developer Groups (GDG) Universitas Pakuan.',
-      tags: ['TOKOBI', 'Altera-edu', 'ITSEC', 'GDG Unpak'],
+      desc: 'Mengembangkan TOKOBII (aplikasi toko daring untuk usaha ibu), merancang Altera (Altera-edu) untuk belajar UTBK gratis berbantuan AI, serta mengeksplorasi konsep Retrace. Juga aktif mengikuti seminar teknologi di kantor ITSEC dan Google Developer Groups (GDG) Universitas Pakuan.',
+      tags: ['TOKOBII', 'Altera-edu', 'ITSEC', 'GDG Unpak'],
       link: { label: 'Lihat Proyek', href: '#proyek' }
     },
     {
@@ -1606,7 +1606,7 @@
         <div class="pj-visual pj-visual--tokobi">
           <div class="pj-shop">
             <div class="pj-shop__bar">
-              <span>TOKOBI</span>
+              <span>TOKOBII</span>
               <span class="pj-shop__cart">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="9" cy="20" r="1.6"></circle><circle cx="18" cy="20" r="1.6"></circle><path d="M3 4h2l2.5 11h11L21 8H6"></path></svg>
                 2
