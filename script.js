@@ -649,11 +649,68 @@
       description: 'Tonggak penting dalam proses belajar saya.'
     },
     {
+      label: 'Dokumentasi',
+      href: '#dokumentasi',
+      description: 'Jejak visual kegiatan dan karya yang terdokumentasi.'
+    },
+    {
       label: 'Kontak',
       href: '#kontak',
       description: 'Mari terhubung dan berkolaborasi.'
     }
   ];
+
+  const DOKUMENTASI_CATEGORIES = [
+    'Lomba',
+    'Presentasi & Proyek',
+    'Seminar & Event',
+    'Organisasi',
+    'PKL',
+    'Lainnya'
+  ];
+
+  const DOKUMENTASI_ITEMS = (() => {
+    const raw = Array.isArray(window.PORTFOLIO_DOKUMENTASI) ? window.PORTFOLIO_DOKUMENTASI : [];
+
+    return raw.reduce((list, item, index) => {
+      if (!item || typeof item !== 'object') {
+        return list;
+      }
+
+      const rawSrc = String(item.src || '').trim();
+      const src = rawSrc
+        ? (/^(https?:\/\/|data:|\/|\.\/|\.\.\/|pages\/|assets\/)/i.test(rawSrc)
+          ? rawSrc
+          : `pages/06-dokumentasi/${rawSrc}`)
+        : '';
+      if (!src) {
+        return list;
+      }
+
+      const category = String(item.kategori || '').trim();
+      const matchedCategory = DOKUMENTASI_CATEGORIES.find((entry) => (
+        entry.toLowerCase() === category.toLowerCase()
+      ));
+      const width = Number(item.width);
+      const height = Number(item.height);
+      const judul = String(item.judul || '').trim() || `Dokumentasi ${index + 1}`;
+
+      list.push({
+        id: String(item.id || `dokumentasi-${index + 1}`),
+        src,
+        width: Number.isFinite(width) && width > 0 ? width : null,
+        height: Number.isFinite(height) && height > 0 ? height : null,
+        judul,
+        kategori: matchedCategory || 'Lainnya',
+        tanggal: String(item.tanggal || '').trim(),
+        lokasi: String(item.lokasi || '').trim(),
+        deskripsi: String(item.deskripsi || '').trim(),
+        alt: String(item.alt || '').trim() || judul
+      });
+
+      return list;
+    }, []);
+  })();
 
   const PALETTE_ITEMS = [
     ...NAV_ITEMS,
@@ -677,6 +734,13 @@
       label: '05 / Perjalanan',
       href: '#perjalanan',
       description: '13 langkah kronologis: belajar, kompetisi, karya, dan PKL.'
+    },
+    {
+      label: '06 / Dokumentasi',
+      href: '#dokumentasi',
+      description: DOKUMENTASI_ITEMS.length
+        ? `${DOKUMENTASI_ITEMS.length} foto dokumentasi kegiatan.`
+        : 'Arsip visual kegiatan: lomba, presentasi, seminar, organisasi, dan PKL.'
     },
     ...PROJECTS.map((item) => ({
       label: `Proyek ${item.nomor} / ${item.judul}`,
@@ -725,6 +789,35 @@
   const journeyCounterFill = document.getElementById('journeyCounterFill');
   const journeyPrevButton = document.querySelector('[data-journey-prev]');
   const journeyNextButton = document.querySelector('[data-journey-next]');
+  const dokumentasiSection = document.getElementById('dokumentasi');
+  const dokumentasiToolbar = document.getElementById('dokumentasiToolbar');
+  const dokumentasiFilters = document.getElementById('dokumentasiFilters');
+  const dokumentasiStatus = document.getElementById('dokumentasiStatus');
+  const dokumentasiGrid = document.getElementById('dokumentasiGrid');
+  const dokumentasiEmpty = document.getElementById('dokumentasiEmpty');
+  const dokumentasiNoteBadge = document.getElementById('dokumentasiNoteBadge');
+  const dokumentasiNoteCopy = document.getElementById('dokumentasiNoteCopy');
+  const dokumentasiLightbox = document.getElementById('dokumentasiLightbox');
+  const dokumentasiLightboxPanel = dokumentasiLightbox
+    ? dokumentasiLightbox.querySelector('.lightbox__panel')
+    : null;
+  const docsLightboxCounter = document.getElementById('docsLightboxCounter');
+  const docsLightboxBadge = document.getElementById('docsLightboxBadge');
+  const docsLightboxTitle = document.getElementById('docsLightboxTitle');
+  const docsLightboxImage = document.getElementById('docsLightboxImage');
+  const docsLightboxFallback = document.getElementById('docsLightboxFallback');
+  const docsLightboxCategory = document.getElementById('docsLightboxCategory');
+  const docsLightboxDateWrap = document.getElementById('docsLightboxDateWrap');
+  const docsLightboxDate = document.getElementById('docsLightboxDate');
+  const docsLightboxLocationWrap = document.getElementById('docsLightboxLocationWrap');
+  const docsLightboxLocation = document.getElementById('docsLightboxLocation');
+  const docsLightboxDesc = document.getElementById('docsLightboxDesc');
+  const docsLightboxPrev = dokumentasiLightbox
+    ? dokumentasiLightbox.querySelector('[data-docs-prev]')
+    : null;
+  const docsLightboxNext = dokumentasiLightbox
+    ? dokumentasiLightbox.querySelector('[data-docs-next]')
+    : null;
   const contactEmailText = document.getElementById('contactEmailText');
   const contactEmailBadge = document.getElementById('contactEmailBadge');
   const contactEmailNote = document.getElementById('contactEmailNote');
@@ -766,6 +859,7 @@
     { href: '#proyek', element: document.getElementById('proyek') },
     { href: '#sertifikasi', element: document.getElementById('sertifikasi') },
     { href: '#perjalanan', element: document.getElementById('perjalanan') },
+    { href: '#dokumentasi', element: document.getElementById('dokumentasi') },
     { href: '#kontak', element: document.getElementById('kontak') }
   ].filter((item) => item.element);
 
@@ -911,14 +1005,19 @@
   let drawerOpen = false;
   let paletteOpen = false;
   let lightboxOpen = false;
+  let dokumentasiLightboxOpen = false;
   let proyekModalOpen = false;
   let proyekModalId = null;
   let proyekModalReturnFocus = null;
   let drawerReturnFocus = null;
   let paletteReturnFocus = null;
   let lightboxReturnFocus = null;
+  let dokumentasiLightboxReturnFocus = null;
+  let dokumentasiLightboxId = null;
   let lightboxId = null;
   let lightboxZoom = 1;
+  let dokumentasiFilter = 'all';
+  let visibleDokumentasi = DOKUMENTASI_ITEMS.slice();
   let filteredItems = [];
   let selectedIndex = 0;
   let activeFilter = 'all';
@@ -938,7 +1037,7 @@
   const LIGHTBOX_ZOOM_STEP = 0.25;
 
   const syncScrollLock = () => {
-    body.classList.toggle('no-scroll', drawerOpen || paletteOpen || lightboxOpen || proyekModalOpen);
+    body.classList.toggle('no-scroll', drawerOpen || paletteOpen || lightboxOpen || dokumentasiLightboxOpen || proyekModalOpen);
   };
 
   const isUsableFocusTarget = (element) => (
@@ -1106,6 +1205,10 @@
 
     if (lightboxOpen) {
       closeLightbox(false);
+    }
+
+    if (dokumentasiLightboxOpen) {
+      closeDokumentasiLightbox(false);
     }
 
     paletteReturnFocus = document.activeElement instanceof HTMLElement
@@ -1945,6 +2048,10 @@
     }
 
     if (!proyekModalOpen) {
+      if (dokumentasiLightboxOpen) {
+        closeDokumentasiLightbox(false);
+      }
+
       proyekModalReturnFocus = trigger instanceof HTMLElement
         ? trigger
         : (document.activeElement instanceof HTMLElement ? document.activeElement : null);
@@ -2069,6 +2176,415 @@
 
       if (nextButton) {
         nextButton.addEventListener('click', () => navigateProyekModal(1));
+      }
+    }
+  }
+
+  function getFilteredDokumentasi(filter = dokumentasiFilter) {
+    return filter === 'all'
+      ? DOKUMENTASI_ITEMS.slice()
+      : DOKUMENTASI_ITEMS.filter((item) => item.kategori === filter);
+  }
+
+  function dokumentasiSizeAttrs(item) {
+    return item.width && item.height
+      ? ` width="${item.width}" height="${item.height}"`
+      : '';
+  }
+
+  function bindDokumentasiFallbacks(container) {
+    if (!container) {
+      return;
+    }
+
+    container.querySelectorAll('.dokumentasi__card').forEach((card) => {
+      const image = card.querySelector('img');
+      if (!image) {
+        return;
+      }
+
+      const markMissing = () => card.classList.add('is-missing');
+      image.addEventListener('error', markMissing, { once: true });
+      image.addEventListener('load', () => card.classList.remove('is-missing'), { once: true });
+
+      if (image.complete && image.naturalWidth === 0) {
+        markMissing();
+      }
+    });
+  }
+
+  function renderDokumentasiFilters() {
+    if (!dokumentasiFilters) {
+      return;
+    }
+
+    const categories = DOKUMENTASI_CATEGORIES.filter((category) => (
+      DOKUMENTASI_ITEMS.some((item) => item.kategori === category)
+    ));
+
+    if (dokumentasiFilter !== 'all' && !categories.includes(dokumentasiFilter)) {
+      dokumentasiFilter = 'all';
+    }
+
+    const buttons = [
+      { value: 'all', label: `Semua (${DOKUMENTASI_ITEMS.length})` },
+      ...categories.map((category) => ({
+        value: category,
+        label: `${category} (${DOKUMENTASI_ITEMS.filter((item) => item.kategori === category).length})`
+      }))
+    ];
+
+    dokumentasiFilters.innerHTML = buttons.map((item) => {
+      const isActive = item.value === dokumentasiFilter;
+
+      return `
+        <button class="dokumentasi__filter${isActive ? ' is-active' : ''}" type="button" data-dokumentasi-filter="${escapeHTML(item.value)}" aria-pressed="${isActive}">
+          ${escapeHTML(item.label)}
+        </button>
+      `;
+    }).join('');
+  }
+
+  function renderDokumentasi() {
+    if (!dokumentasiGrid || !dokumentasiSection) {
+      return;
+    }
+
+    const hasItems = DOKUMENTASI_ITEMS.length > 0;
+
+    if (dokumentasiToolbar) {
+      dokumentasiToolbar.hidden = !hasItems;
+    }
+
+    if (dokumentasiEmpty) {
+      dokumentasiEmpty.hidden = hasItems;
+    }
+
+    dokumentasiGrid.hidden = !hasItems;
+
+    if (dokumentasiNoteBadge) {
+      dokumentasiNoteBadge.textContent = hasItems
+        ? `${DOKUMENTASI_ITEMS.length} FOTO`
+        : 'BELUM ADA FOTO';
+    }
+
+    if (dokumentasiNoteCopy) {
+      dokumentasiNoteCopy.textContent = hasItems
+        ? `${DOKUMENTASI_ITEMS.length} foto dokumentasi tercatat di arsip ini. Gunakan filter kategori atau klik foto untuk melihat detail.`
+        : 'Slot dokumentasi sudah disiapkan. Foto akan muncul setelah data asli ditambahkan.';
+    }
+
+    if (!hasItems) {
+      dokumentasiGrid.innerHTML = '';
+      visibleDokumentasi = [];
+      if (dokumentasiStatus) {
+        dokumentasiStatus.textContent = '';
+      }
+      return;
+    }
+
+    renderDokumentasiFilters();
+    visibleDokumentasi = getFilteredDokumentasi();
+
+    if (dokumentasiStatus) {
+      dokumentasiStatus.textContent = dokumentasiFilter === 'all'
+        ? `${DOKUMENTASI_ITEMS.length} foto`
+        : `${visibleDokumentasi.length} dari ${DOKUMENTASI_ITEMS.length} foto`;
+    }
+
+    dokumentasiGrid.innerHTML = visibleDokumentasi.map((item) => {
+      const meta = [item.tanggal, item.lokasi].filter(Boolean);
+
+      return `
+        <button class="dokumentasi__card" type="button" data-docs-open="${escapeHTML(item.id)}">
+          <span class="dokumentasi__photo">
+            <img src="${escapeHTML(item.src)}" alt="${escapeHTML(item.alt)}"${dokumentasiSizeAttrs(item)} loading="lazy" decoding="async" draggable="false">
+            <span class="dokumentasi__photo-fallback" aria-hidden="true"><span>FOTO BELUM TERSEDIA</span></span>
+            <span class="dokumentasi__tag">${escapeHTML(item.kategori)}</span>
+          </span>
+          <span class="dokumentasi__card-body">
+            <span class="dokumentasi__card-title">${escapeHTML(item.judul)}</span>
+            ${item.deskripsi ? `<span class="dokumentasi__card-desc">${escapeHTML(item.deskripsi)}</span>` : ''}
+            ${meta.length ? `<span class="dokumentasi__card-meta">${meta.map((value) => `<span>${escapeHTML(value)}</span>`).join('')}</span>` : ''}
+            <span class="dokumentasi__card-cta"><span>LIHAT DOKUMENTASI</span><span aria-hidden="true">↗</span></span>
+          </span>
+        </button>
+      `;
+    }).join('');
+
+    bindDokumentasiFallbacks(dokumentasiGrid);
+  }
+
+  function findDokumentasi(id) {
+    return visibleDokumentasi.find((item) => item.id === id)
+      || DOKUMENTASI_ITEMS.find((item) => item.id === id)
+      || null;
+  }
+
+  function renderDokumentasiLightbox() {
+    const item = findDokumentasi(dokumentasiLightboxId);
+    if (!item) {
+      return;
+    }
+
+    const list = visibleDokumentasi.length ? visibleDokumentasi : DOKUMENTASI_ITEMS;
+    const index = list.findIndex((entry) => entry.id === item.id);
+    const safeIndex = index === -1 ? 0 : index;
+
+    if (docsLightboxCounter) {
+      docsLightboxCounter.textContent = `${padNumber(safeIndex + 1)} / ${padNumber(list.length)}`;
+    }
+
+    if (docsLightboxBadge) {
+      docsLightboxBadge.textContent = item.kategori;
+    }
+
+    if (docsLightboxTitle) {
+      docsLightboxTitle.textContent = item.judul;
+    }
+
+    if (docsLightboxCategory) {
+      docsLightboxCategory.textContent = item.kategori;
+    }
+
+    if (docsLightboxDateWrap) {
+      docsLightboxDateWrap.hidden = !item.tanggal;
+    }
+
+    if (docsLightboxDate) {
+      docsLightboxDate.textContent = item.tanggal;
+    }
+
+    if (docsLightboxLocationWrap) {
+      docsLightboxLocationWrap.hidden = !item.lokasi;
+    }
+
+    if (docsLightboxLocation) {
+      docsLightboxLocation.textContent = item.lokasi;
+    }
+
+    if (docsLightboxDesc) {
+      docsLightboxDesc.textContent = item.deskripsi;
+      docsLightboxDesc.hidden = !item.deskripsi;
+    }
+
+    if (docsLightboxPrev) {
+      docsLightboxPrev.hidden = list.length < 2;
+    }
+
+    if (docsLightboxNext) {
+      docsLightboxNext.hidden = list.length < 2;
+    }
+
+    if (docsLightboxImage) {
+      const showImage = () => {
+        docsLightboxImage.hidden = false;
+        if (docsLightboxFallback) {
+          docsLightboxFallback.hidden = true;
+        }
+      };
+      const showFallback = () => {
+        docsLightboxImage.hidden = true;
+        if (docsLightboxFallback) {
+          docsLightboxFallback.hidden = false;
+        }
+      };
+
+      docsLightboxImage.onload = showImage;
+      docsLightboxImage.onerror = showFallback;
+
+      if (item.width && item.height) {
+        docsLightboxImage.width = item.width;
+        docsLightboxImage.height = item.height;
+      } else {
+        docsLightboxImage.removeAttribute('width');
+        docsLightboxImage.removeAttribute('height');
+      }
+
+      docsLightboxImage.alt = item.alt;
+      docsLightboxImage.hidden = true;
+      if (docsLightboxFallback) {
+        docsLightboxFallback.hidden = true;
+      }
+
+      docsLightboxImage.src = item.src;
+
+      if (docsLightboxImage.complete) {
+        if (docsLightboxImage.naturalWidth > 0) {
+          showImage();
+        } else {
+          showFallback();
+        }
+      }
+    }
+  }
+
+  function openDokumentasiLightbox(id, trigger) {
+    const item = findDokumentasi(id);
+    if (!item || !dokumentasiLightbox) {
+      return;
+    }
+
+    if (!dokumentasiLightboxOpen) {
+      if (drawerOpen) {
+        closeDrawer(false);
+      }
+
+      if (paletteOpen) {
+        closePalette(false);
+      }
+
+      if (lightboxOpen) {
+        closeLightbox(false);
+      }
+
+      if (proyekModalOpen) {
+        closeProyekModal(false);
+      }
+
+      dokumentasiLightboxReturnFocus = trigger instanceof HTMLElement
+        ? trigger
+        : (document.activeElement instanceof HTMLElement ? document.activeElement : null);
+      dokumentasiLightboxOpen = true;
+      dokumentasiLightboxId = id;
+
+      dokumentasiLightbox.classList.add('is-open');
+      dokumentasiLightbox.removeAttribute('inert');
+      dokumentasiLightbox.setAttribute('aria-hidden', 'false');
+      syncScrollLock();
+      renderDokumentasiLightbox();
+
+      window.setTimeout(() => {
+        if (!dokumentasiLightboxOpen) {
+          return;
+        }
+
+        const closeButton = dokumentasiLightbox.querySelector('.lightbox__close');
+        if (closeButton) {
+          closeButton.focus({ preventScroll: true });
+        }
+      }, 70);
+
+      return;
+    }
+
+    dokumentasiLightboxId = id;
+    renderDokumentasiLightbox();
+  }
+
+  function closeDokumentasiLightbox(restoreFocus = true) {
+    if (!dokumentasiLightboxOpen || !dokumentasiLightbox) {
+      return;
+    }
+
+    dokumentasiLightboxOpen = false;
+    dokumentasiLightbox.classList.remove('is-open');
+    dokumentasiLightbox.setAttribute('inert', '');
+    dokumentasiLightbox.setAttribute('aria-hidden', 'true');
+    syncScrollLock();
+
+    if (restoreFocus) {
+      const fallback = dokumentasiGrid
+        ? dokumentasiGrid.querySelector('[data-docs-open]')
+        : null;
+      const destination = isUsableFocusTarget(dokumentasiLightboxReturnFocus)
+        ? dokumentasiLightboxReturnFocus
+        : (isUsableFocusTarget(fallback) ? fallback : null);
+
+      if (destination) {
+        destination.focus({ preventScroll: true });
+      }
+    }
+
+    dokumentasiLightboxReturnFocus = null;
+
+    if (docsLightboxImage) {
+      docsLightboxImage.onload = null;
+      docsLightboxImage.onerror = null;
+      docsLightboxImage.hidden = true;
+      docsLightboxImage.removeAttribute('src');
+    }
+
+    if (docsLightboxFallback) {
+      docsLightboxFallback.hidden = true;
+    }
+  }
+
+  function navigateDokumentasiLightbox(direction) {
+    const list = visibleDokumentasi.length ? visibleDokumentasi : DOKUMENTASI_ITEMS;
+    if (!list.length) {
+      return;
+    }
+
+    const currentIndex = list.findIndex((item) => item.id === dokumentasiLightboxId);
+    const baseIndex = currentIndex === -1 ? 0 : currentIndex;
+    const nextItem = list[(baseIndex + direction + list.length) % list.length];
+
+    if (!nextItem) {
+      return;
+    }
+
+    dokumentasiLightboxId = nextItem.id;
+    renderDokumentasiLightbox();
+  }
+
+  function initDokumentasi() {
+    if (!dokumentasiSection) {
+      return;
+    }
+
+    renderDokumentasi();
+
+    if (dokumentasiFilters) {
+      dokumentasiFilters.addEventListener('click', (event) => {
+        if (!(event.target instanceof Element)) {
+          return;
+        }
+
+        const button = event.target.closest('[data-dokumentasi-filter]');
+        if (!button || !dokumentasiFilters.contains(button)) {
+          return;
+        }
+
+        dokumentasiFilter = button.dataset.dokumentasiFilter || 'all';
+        renderDokumentasi();
+
+        const activeButton = Array.from(
+          dokumentasiFilters.querySelectorAll('[data-dokumentasi-filter]')
+        ).find((entry) => entry.dataset.dokumentasiFilter === dokumentasiFilter);
+
+        if (activeButton) {
+          activeButton.focus({ preventScroll: true });
+        }
+      });
+    }
+
+    if (dokumentasiGrid) {
+      dokumentasiGrid.addEventListener('click', (event) => {
+        if (!(event.target instanceof Element)) {
+          return;
+        }
+
+        const trigger = event.target.closest('[data-docs-open]');
+        if (!trigger || !dokumentasiGrid.contains(trigger)) {
+          return;
+        }
+
+        openDokumentasiLightbox(trigger.dataset.docsOpen, trigger);
+      });
+    }
+
+    if (dokumentasiLightbox) {
+      dokumentasiLightbox.querySelectorAll('[data-docs-close]').forEach((button) => {
+        button.addEventListener('click', () => closeDokumentasiLightbox());
+      });
+
+      if (docsLightboxPrev) {
+        docsLightboxPrev.addEventListener('click', () => navigateDokumentasiLightbox(-1));
+      }
+
+      if (docsLightboxNext) {
+        docsLightboxNext.addEventListener('click', () => navigateDokumentasiLightbox(1));
       }
     }
   }
@@ -2646,6 +3162,10 @@
 
       if (proyekModalOpen) {
         closeProyekModal(false);
+      }
+
+      if (dokumentasiLightboxOpen) {
+        closeDokumentasiLightbox(false);
       }
 
       lightboxReturnFocus = trigger instanceof HTMLElement
@@ -3476,12 +3996,19 @@
         closeProyekModal(false);
       }
 
+      if (dokumentasiLightboxOpen) {
+        closeDokumentasiLightbox(false);
+      }
+
       openPalette();
       return;
     }
 
     if (event.key === 'Escape') {
-      if (lightboxOpen) {
+      if (dokumentasiLightboxOpen) {
+        event.preventDefault();
+        closeDokumentasiLightbox();
+      } else if (lightboxOpen) {
         event.preventDefault();
         closeLightbox();
       } else if (proyekModalOpen) {
@@ -3507,6 +4034,20 @@
       if (event.key === 'ArrowRight') {
         event.preventDefault();
         navigateProyekModal(1);
+        return;
+      }
+    }
+
+    if (dokumentasiLightboxOpen && !event.ctrlKey && !event.metaKey && !event.altKey) {
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        navigateDokumentasiLightbox(-1);
+        return;
+      }
+
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        navigateDokumentasiLightbox(1);
         return;
       }
     }
@@ -3542,7 +4083,9 @@
     }
 
     if (event.key === 'Tab') {
-      if (lightboxOpen) {
+      if (dokumentasiLightboxOpen) {
+        trapFocus(event, dokumentasiLightboxPanel || dokumentasiLightbox);
+      } else if (lightboxOpen) {
         trapFocus(event, lightboxPanel || lightbox);
       } else if (proyekModalOpen) {
         trapFocus(event, proyekModalPanel || proyekModal);
@@ -3743,6 +4286,7 @@
   initProyek();
   initSertifikasi();
   initJourney();
+  initDokumentasi();
   initContact();
   initReveal();
   initScrollSpy();

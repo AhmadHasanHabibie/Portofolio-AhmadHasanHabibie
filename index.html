@@ -111,6 +111,7 @@
     <script src="pages/03-proyek/foto.js" defer></script>
     <script src="pages/04-sertifikasi/foto.js" defer></script>
     <script src="pages/05-perjalanan/foto.js" defer></script>
+    <script src="pages/06-dokumentasi/foto.js" defer></script>
     <script src="pages/06-kontak/kontak.js" defer></script>
     <script src="script.min.js" defer></script>
   </head>
@@ -154,6 +155,11 @@
           </li>
           <li>
             <a class="nav-link" href="#perjalanan" data-nav-link>Perjalanan</a>
+          </li>
+          <li>
+            <a class="nav-link" href="#dokumentasi" data-nav-link
+              >Dokumentasi</a
+            >
           </li>
           <li><a class="nav-link" href="#kontak" data-nav-link>Kontak</a></li>
         </ul>
@@ -1504,9 +1510,160 @@
 
           <footer class="journey__footer">
             <p class="journey__footer-label">05 / PERJALANAN — SELESAI</p>
-            <a class="journey__next" href="#kontak">
-              <span>Berikutnya: 06 / Kontak</span>
+            <a class="journey__next" href="#dokumentasi">
+              <span>Berikutnya: 06 / Dokumentasi</span>
               <span class="journey__next-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  focusable="false"
+                >
+                  <path d="M12 5v14M6 13l6 6 6-6"></path>
+                </svg>
+              </span>
+            </a>
+          </footer>
+        </div>
+      </section>
+
+      <section
+        class="dokumentasi"
+        id="dokumentasi"
+        aria-labelledby="dokumentasiTitle"
+      >
+        <div class="dokumentasi__inner">
+          <div class="dokumentasi__meta reveal-up">
+            <p class="dokumentasi__meta-left">
+              <span class="dokumentasi__meta-dot" aria-hidden="true"></span>
+              <span>06 / DOKUMENTASI</span>
+            </p>
+            <p class="dokumentasi__meta-right">
+              Catatan visual dari proses belajar dan berkarya.
+            </p>
+          </div>
+
+          <div class="dokumentasi__header">
+            <div class="dokumentasi__heading reveal-up" style="--delay: 0.06s">
+              <h2 class="dokumentasi__title" id="dokumentasiTitle">
+                <span>Jejak yang</span>
+                <br />
+                <span class="dokumentasi__title-accent">terekam.</span>
+              </h2>
+              <p class="dokumentasi__desc">
+                Arsip visual kegiatan lomba, presentasi, seminar, organisasi,
+                hingga PKL. Hanya foto asli yang akan dipublikasikan di sini.
+              </p>
+            </div>
+
+            <aside
+              class="dokumentasi__note reveal-up"
+              style="--delay: 0.12s"
+              aria-label="Status arsip dokumentasi"
+            >
+              <div class="dokumentasi__note-top">
+                <p class="dokumentasi__note-label">STATUS ARSIP</p>
+                <span class="dokumentasi__note-badge" id="dokumentasiNoteBadge"
+                  >BELUM ADA FOTO</span
+                >
+              </div>
+              <p class="dokumentasi__note-copy" id="dokumentasiNoteCopy">
+                Slot dokumentasi sudah disiapkan. Foto akan muncul setelah data
+                asli ditambahkan.
+              </p>
+            </aside>
+          </div>
+
+          <div class="dokumentasi__toolbar" id="dokumentasiToolbar" hidden>
+            <div
+              class="dokumentasi__filters"
+              id="dokumentasiFilters"
+              role="group"
+              aria-label="Filter dokumentasi"
+            ></div>
+            <p
+              class="dokumentasi__status"
+              id="dokumentasiStatus"
+              role="status"
+              aria-live="polite"
+            ></p>
+          </div>
+
+          <div class="dokumentasi__grid" id="dokumentasiGrid" hidden></div>
+
+          <div
+            class="dokumentasi__empty reveal-up"
+            id="dokumentasiEmpty"
+            style="--delay: 0.16s"
+          >
+            <div class="dokumentasi__empty-visual" aria-hidden="true">
+              <span
+                class="dokumentasi__empty-frame dokumentasi__empty-frame--back"
+              ></span>
+              <span
+                class="dokumentasi__empty-frame dokumentasi__empty-frame--mid"
+              ></span>
+              <div class="dokumentasi__empty-frame">
+                <span class="dokumentasi__empty-frame-label">ARSIP / 06</span>
+                <svg
+                  class="dokumentasi__empty-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  focusable="false"
+                >
+                  <path
+                    d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"
+                  ></path>
+                  <circle cx="12" cy="13" r="3.5"></circle>
+                </svg>
+                <span class="dokumentasi__empty-frame-title">DOKUMENTASI</span>
+                <span class="dokumentasi__empty-frame-note"
+                  >SLOT FOTO ASLI</span
+                >
+              </div>
+            </div>
+
+            <div class="dokumentasi__empty-copy">
+              <p class="dokumentasi__empty-kicker">
+                <span class="dokumentasi__empty-dot" aria-hidden="true"></span>
+                <span>BELUM ADA FOTO</span>
+              </p>
+              <h3 class="dokumentasi__empty-title">
+                Arsip visualnya masih kosong.
+              </h3>
+              <p class="dokumentasi__empty-desc">
+                Belum ada dokumentasi yang ditambahkan. Saat foto asli tersedia,
+                momennya akan tampil di sini bersama kategori, tanggal, dan
+                lokasi yang terverifikasi.
+              </p>
+              <ul
+                class="dokumentasi__categories"
+                aria-label="Kategori dokumentasi"
+              >
+                <li>Lomba</li>
+                <li>Presentasi &amp; Proyek</li>
+                <li>Seminar &amp; Event</li>
+                <li>Organisasi</li>
+                <li>PKL</li>
+                <li>Lainnya</li>
+              </ul>
+            </div>
+          </div>
+
+          <footer class="dokumentasi__footer">
+            <p class="dokumentasi__footer-label">
+              06 / DOKUMENTASI — SELESAI
+            </p>
+            <a class="dokumentasi__next" href="#kontak">
+              <span>Berikutnya: 07 / Kontak</span>
+              <span class="dokumentasi__next-icon" aria-hidden="true">
                 <svg
                   viewBox="0 0 24 24"
                   fill="none"
@@ -1529,7 +1686,7 @@
           <div class="kontak__meta">
             <p class="kontak__meta-left">
               <span class="kontak__meta-dot" aria-hidden="true"></span>
-              <span>06 / KONTAK</span>
+              <span>07 / KONTAK</span>
             </p>
             <p class="kontak__meta-right">
               Halaman terakhir — dan awal kolaborasi berikutnya.
@@ -1817,8 +1974,14 @@
                 >
               </li>
               <li>
+                <a class="drawer__link" href="#dokumentasi" data-nav-link
+                  ><span>Dokumentasi</span
+                  ><span class="drawer__index">06</span></a
+                >
+              </li>
+              <li>
                 <a class="drawer__link" href="#kontak" data-nav-link
-                  ><span>Kontak</span><span class="drawer__index">06</span></a
+                  ><span>Kontak</span><span class="drawer__index">07</span></a
                 >
               </li>
             </ul>
@@ -2088,6 +2251,159 @@
             <dd id="lightboxDate"></dd>
           </div>
         </dl>
+      </section>
+    </div>
+
+    <div
+      class="lightbox lightbox--docs"
+      id="dokumentasiLightbox"
+      aria-hidden="true"
+      inert
+    >
+      <button
+        class="lightbox__backdrop"
+        type="button"
+        data-docs-close
+        tabindex="-1"
+        aria-label="Tutup pratinjau dokumentasi"
+      ></button>
+
+      <section
+        class="lightbox__panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="docsLightboxTitle"
+      >
+        <header class="lightbox__head">
+          <div class="lightbox__heading">
+            <p class="lightbox__eyebrow">
+              <span id="docsLightboxCounter">00 / 00</span>
+              <span class="lightbox__badge is-photo" id="docsLightboxBadge"
+                >DOKUMENTASI</span
+              >
+            </p>
+            <h2 class="lightbox__title" id="docsLightboxTitle">
+              Dokumentasi kegiatan
+            </h2>
+          </div>
+
+          <button
+            class="icon-button lightbox__close"
+            type="button"
+            data-docs-close
+            aria-label="Tutup pratinjau dokumentasi"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M6 6l12 12M18 6 6 18"></path>
+            </svg>
+          </button>
+        </header>
+
+        <div class="lightbox__stage">
+          <button
+            class="lightbox__nav lightbox__nav--prev"
+            type="button"
+            data-docs-prev
+            aria-label="Dokumentasi sebelumnya"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M15 5l-7 7 7 7"></path>
+            </svg>
+          </button>
+
+          <div class="docs-lightbox__viewport">
+            <figure class="docs-lightbox__figure">
+              <img
+                class="docs-lightbox__img"
+                id="docsLightboxImage"
+                alt=""
+                decoding="async"
+                draggable="false"
+                hidden
+              />
+              <div class="docs-lightbox__fallback" id="docsLightboxFallback" hidden>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"
+                  ></path>
+                  <circle cx="12" cy="13" r="3.5"></circle>
+                </svg>
+                <span>Foto belum tersedia</span>
+              </div>
+            </figure>
+          </div>
+
+          <button
+            class="lightbox__nav lightbox__nav--next"
+            type="button"
+            data-docs-next
+            aria-label="Dokumentasi berikutnya"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M9 5l7 7-7 7"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="docs-lightbox__body">
+          <dl class="docs-lightbox__meta">
+            <div>
+              <dt>Kategori</dt>
+              <dd id="docsLightboxCategory"></dd>
+            </div>
+            <div id="docsLightboxDateWrap">
+              <dt>Tanggal</dt>
+              <dd id="docsLightboxDate"></dd>
+            </div>
+            <div id="docsLightboxLocationWrap">
+              <dt>Lokasi</dt>
+              <dd id="docsLightboxLocation"></dd>
+            </div>
+          </dl>
+          <p class="docs-lightbox__desc" id="docsLightboxDesc"></p>
+        </div>
+
+        <div class="lightbox__toolbar">
+          <p class="lightbox__tip">← → pindah dokumentasi · Esc tutup</p>
+          <span class="docs-lightbox__stamp" aria-hidden="true"
+            >ARSIP VISUAL / 06</span
+          >
+        </div>
       </section>
     </div>
 
