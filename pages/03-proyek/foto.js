@@ -12,5 +12,5 @@ window.PORTFOLIO_MEDIA.proyek = {
   "iotr-smartbell": { image: "Iotr.webp", gallery: [], fit: "", githubUrl: "https://github.com/AhmadHasanHabibie/SmartBellNew", liveUrl: "" },
   tokobi: { image: "Tokobii.webp", gallery: [], fit: "", githubUrl: "https://github.com/AhmadHasanHabibie/Tokobii-Atk", liveUrl: "https://tokobiie.my.id/shop" },
   "backend-pkl": { image: "Backend.webp", gallery: [], fit: "", githubUrl: "", liveUrl: "" },
-  "absen-qr": { image: "AbsenQR.jpeg", gallery: [], fit: "", githubUrl: "https://github.com/AhmadHasanHabibie/AbsensiQR", liveUrl: "" }
+  "absen-qr": { image: "AbsenQR1.jpeg", gallery: [], fit: "", githubUrl: "https://github.com/AhmadHasanHabibie/AbsensiQR", liveUrl: "" }
 };
