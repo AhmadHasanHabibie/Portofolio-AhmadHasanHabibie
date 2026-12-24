@@ -3192,6 +3192,100 @@ main[id] {
   font-weight: 700;
 }
 
+/* 05 Absen QR */
+.pj-visual--absenqr {
+  background: #2B59FF;
+  background-image:
+    linear-gradient(rgba(255, 251, 242, 0.18) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 251, 242, 0.18) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.pj-qr {
+  position: absolute;
+  inset: 12% 9%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  box-shadow: 5px 5px 0 rgba(24, 24, 24, 0.8);
+}
+
+.pj-qr__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  background: var(--yellow);
+  border-bottom: 2px solid var(--ink);
+  font-family: var(--font-mono);
+  font-size: clamp(0.44rem, 0.8vw, 0.62rem);
+  font-weight: 700;
+}
+
+.pj-qr__body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 8%;
+  padding: 10% 8%;
+}
+
+.pj-qr__code {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12%;
+  aspect-ratio: 1;
+  padding: 9%;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+}
+
+.pj-qr__code i {
+  aspect-ratio: 1;
+  border-radius: 2px;
+}
+
+.pj-qr__code i.is-on {
+  background: var(--ink);
+}
+
+.pj-qr__info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.pj-qr__info span {
+  color: rgba(24, 24, 24, 0.7);
+  font-family: var(--font-mono);
+  font-size: clamp(0.38rem, 0.68vw, 0.54rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.pj-qr__info strong {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  font-weight: 400;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.pj-qr__info em {
+  color: rgba(24, 24, 24, 0.7);
+  font-family: var(--font-mono);
+  font-size: clamp(0.36rem, 0.64vw, 0.5rem);
+  font-style: normal;
+  line-height: 1.4;
+}
+
 /* 04 Backend PKL */
 .pj-visual--backend {
   background: #181818;

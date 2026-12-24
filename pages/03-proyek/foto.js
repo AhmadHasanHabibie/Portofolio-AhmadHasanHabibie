@@ -8,8 +8,9 @@
 window.PORTFOLIO_MEDIA = window.PORTFOLIO_MEDIA || {};
 
 window.PORTFOLIO_MEDIA.proyek = {
-  altera: { image: "Altera.webp", gallery: [], fit: "", githubUrl: "", liveUrl: "" },
-  "iotr-smartbell": { image: "Iotr.webp", gallery: [], fit: "", githubUrl: "", liveUrl: "" },
-  tokobi: { image: "Tokobii.webp", gallery: [], fit: "", githubUrl: "", liveUrl: "https://tokobiie.my.id/shop" },
-  "backend-pkl": { image: "Backend.webp", gallery: [], fit: "", githubUrl: "", liveUrl: "" }
+  altera: { image: "Altera.webp", gallery: [], fit: "", githubUrl: "https://github.com/AhmadHasanHabibie/Altera-edu", liveUrl: "https://github.com/AhmadHasanHabibie/Altera-edu/releases" },
+  "iotr-smartbell": { image: "Iotr.webp", gallery: [], fit: "", githubUrl: "https://github.com/AhmadHasanHabibie/SmartBellNew", liveUrl: "" },
+  tokobi: { image: "Tokobii.webp", gallery: [], fit: "", githubUrl: "https://github.com/AhmadHasanHabibie/Tokobii-Atk", liveUrl: "https://tokobiie.my.id/shop" },
+  "backend-pkl": { image: "Backend.webp", gallery: [], fit: "", githubUrl: "", liveUrl: "" },
+  "absen-qr": { image: "AbsenQR.jpeg", gallery: [], fit: "", githubUrl: "https://github.com/AhmadHasanHabibie/AbsensiQR", liveUrl: "" }
 };

@@ -14,6 +14,7 @@
     'Backend.webp': [1280, 800],
     'Iotr.webp': [1280, 800],
     'Tokobii.webp': [1280, 800],
+    'AbsenQR.webp': [1280, 800],
     'ai.webp': [1080, 742],
     'cysec.webp': [1080, 760],
     'fullstack.webp': [1080, 827],
@@ -175,8 +176,9 @@
         fokus: 'UTBK · Habits · Rangkuman · Tryout AI'
       },
       status: 'Pengembangan aktif',
-      githubUrl: 'https://github.com/AhmadHasanHabibie',
-      liveUrl: '',
+      githubUrl: 'https://github.com/AhmadHasanHabibie/Altera-edu',
+      liveUrl: 'https://github.com/AhmadHasanHabibie/Altera-edu/releases',
+      liveLabel: 'Download APK (Releases)',
       image: '',
       imageFit: 'contain',
       gallery: [],
@@ -199,7 +201,7 @@
         capaian: 'Juara 2 Pemrograman Terbaik (Kategori)'
       },
       status: 'Prototipe luring · Teruji',
-      githubUrl: '',
+      githubUrl: 'https://github.com/AhmadHasanHabibie/SmartBellNew',
       liveUrl: '',
       image: '',
       imageFit: 'cover',
@@ -223,8 +225,8 @@
         konteks: 'Digitalisasi usaha keluarga (Kelas XI)'
       },
       status: 'Proyek nyata',
-      githubUrl: '',
-      liveUrl: '',
+      githubUrl: 'https://github.com/AhmadHasanHabibie/Tokobii-Atk',
+      liveUrl: 'https://tokobiie.my.id/shop',
       image: '',
       imageFit: 'cover',
       gallery: [],
@@ -253,6 +255,30 @@
       imageFit: 'contain',
       gallery: [],
       highlights: ['Pengembangan backend menggunakan bahasa Golang', 'Menyesuaikan alur kerja dan standar kode di lingkungan PKL', 'Detail teknis internal, nama repo, dan metrik sengaja dirahasiakan']
+    },
+    {
+      id: 'absen-qr',
+      tags: ['web'],
+      chip: '#D23D1A',
+      nomor: '05',
+      slugTopBar: 'absensi-qr.web',
+      accent: '#2B59FF',
+      kategori: 'Web Full-Stack / Sistem Absensi Sekolah',
+      judul: 'Absen QR',
+      tagline: 'Sistem absensi siswa berbasis QR Code untuk SMKN 17 Jakarta.',
+      deskripsi: 'Platform presensi digital sekolah berbasis Laravel dan Bootstrap yang dirancang untuk SMKN 17 Jakarta. Mendukung scan QR Code, absensi darurat, validasi berjenjang oleh Guru Wali Kelas, monitoring Guru Piket, hingga audit trail admin. Sistem telah dipresentasikan kepada pihak Kesiswaan dan dipersiapkan untuk implementasi di sekolah.',
+      stack: ['Laravel', 'PHP', 'Bootstrap', 'MySQL', 'QR Code'],
+      meta: {
+        jenis: 'Proyek sekolah · Web full-stack',
+        konteks: 'Presentasi ke Kesiswaan · SMKN 17 Jakarta'
+      },
+      status: 'Dipersiapkan untuk implementasi',
+      githubUrl: 'https://github.com/AhmadHasanHabibie/AbsensiQR',
+      liveUrl: '',
+      image: '',
+      imageFit: 'cover',
+      gallery: [],
+      highlights: ['Scan QR Code siswa melalui kamera smartphone atau web', 'Rekap status Hadir, Terlambat, Izin, Sakit, dan Alpa', 'Absensi darurat dengan validasi Guru Wali Kelas', 'Monitoring Guru Piket dan kotak surat internal', 'Audit trail admin, keamanan berlapis, serta ekspor PDF, Excel, dan CSV']
     }
   ];
 
@@ -640,7 +666,7 @@
     {
       label: '03 / Proyek',
       href: '#proyek',
-      description: 'Empat proyek pilihan: Android, IoT, E-Commerce, Backend.'
+      description: 'Lima proyek pilihan: Android, IoT, E-Commerce, Web/Full-Stack, Backend.'
     },
     {
       label: '04 / Keahlian & Sertifikasi',
@@ -1630,6 +1656,30 @@
       `;
     }
 
+    if (item.id === 'absen-qr') {
+      return `
+        <div class="pj-visual pj-visual--absenqr">
+          <span class="pj-orb"></span>
+          <div class="pj-qr">
+            <div class="pj-qr__bar"><span>ABSEN QR</span><span>SMKN 17 JAKARTA</span></div>
+            <div class="pj-qr__body">
+              <div class="pj-qr__code" aria-hidden="true">
+                <i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i></i>
+                <i class="is-on"></i><i></i><i class="is-on"></i><i></i>
+                <i class="is-on"></i><i class="is-on"></i><i></i><i class="is-on"></i>
+                <i></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i>
+              </div>
+              <div class="pj-qr__info">
+                <span>PRESENSI SISWA</span>
+                <strong>Scan QR</strong>
+                <em>Validasi Guru Wali Kelas</em>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
     return `
       <div class="pj-visual pj-visual--backend">
         <div class="pj-term">
@@ -1793,7 +1843,7 @@
                 <a class="proyek__btn-secondary" href="${escapeHTML(item.githubUrl)}" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
               ` : ''}
               ${item.liveUrl ? `
-                <a class="proyek__btn-secondary" href="${escapeHTML(item.liveUrl)}" target="_blank" rel="noopener noreferrer">DEMO ↗</a>
+                <a class="proyek__btn-secondary" href="${escapeHTML(item.liveUrl)}" target="_blank" rel="noopener noreferrer">${escapeHTML(item.liveLabel || 'DEMO')} ↗</a>
               ` : ''}
               <span class="proyek__status-pill">${escapeHTML(item.status)}</span>
             </div>
@@ -1879,7 +1929,7 @@
       <div class="proyek-modal__foot">
         <span class="proyek__status-pill">${escapeHTML(item.status)}</span>
         ${item.githubUrl ? `<a class="proyek-modal__github" href="${escapeHTML(item.githubUrl)}" target="_blank" rel="noopener noreferrer">Lihat di GitHub ↗</a>` : ''}
-        ${item.liveUrl ? `<a class="proyek-modal__github" href="${escapeHTML(item.liveUrl)}" target="_blank" rel="noopener noreferrer">Lihat Demo ↗</a>` : ''}
+        ${item.liveUrl ? `<a class="proyek-modal__github" href="${escapeHTML(item.liveUrl)}" target="_blank" rel="noopener noreferrer">${escapeHTML(item.liveLabel || 'Lihat Demo')} ↗</a>` : ''}
       </div>
 
       ${needsHonesty ? '<p class="proyek-modal__honesty">Catatan kejujuran: cakupan yang dibagikan telah diverifikasi. Detail arsitektur internal, nama repositori, dan metrik perusahaan tidak dipublikasikan.</p>' : ''}
