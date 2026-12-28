@@ -83,7 +83,7 @@ window.PORTFOLIO_DOKUMENTASI = [
   },
 
   {
-    id: "ID Networks",
+    id: "ID-Networkers",
       src: "idn.png",
       width: 1600,
       height: 1200,

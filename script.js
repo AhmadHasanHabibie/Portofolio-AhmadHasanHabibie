@@ -311,7 +311,7 @@
     {
       id: 'dicoding-2025',
       // Ganti judul dengan nama kelas spesifik sesuai piagam asli.
-      title: 'Sertifikasi Kelas Dicoding',
+      title: 'Sertifikasi Dasar AI',
       issuer: 'Dicoding Indonesia',
       type: 'sertifikasi',
       typeLabel: 'Sertifikasi',
