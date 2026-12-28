@@ -87,11 +87,11 @@ window.PORTFOLIO_DOKUMENTASI = [
       src: "idn.png",
       width: 1600,
       height: 1200,
-      judul: "ID Networks Beasiswa Pelatihan",
+      judul: "ID-Networkers Beasiswa Pelatihan",
       kategori: "Sertifikasi",
       tanggal: "Mei-Juni 2026",
       lokasi: "Jakarta Barat, kantor ID Networks",
-      deskripsi: "Beasiswa Pelatihan dari ID Networks se-Jakarta Barat selama 2 bulan hingga menjadi Full Stack",
+      deskripsi: "Beasiswa Pelatihan dari ID-Networkers se-Jakarta Barat selama 2 bulan hingga menjadi Full Stack",
       alt: "Sertifikasi"
   },
 
